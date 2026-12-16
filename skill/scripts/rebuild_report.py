@@ -39,7 +39,7 @@ def para(d,text,bold=False):
     r=p.add_run(text); r.font.name='Malgun Gothic'; r._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); r.font.size=Pt(9.5); r.bold=bold; return p
 def heading(d,text,level=1):
     p=d.add_heading(text,level); p.paragraph_format.space_before=Pt(5 if level==1 else 3); p.paragraph_format.space_after=Pt(2); p.paragraph_format.left_indent=Inches(0 if level==1 else .18)
-    p.runs[0].font.color.rgb=blue; p.runs[0].font.name='Malgun Gothic'; p.runs[0]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); p.runs[0].font.size=Pt(12 if level==1 else 10.5); p.runs[0].bold=True; return p
+    p.runs[0].font.color.rgb=blue; p.runs[0].font.name='Malgun Gothic'; p.runs[0]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); p.runs[0].font.size=Pt(12 if level==1 else 9.5); p.runs[0].bold=True; return p
 def conditions(path):
     ask=json.loads((E/'propranolol_askcos_standardized.json').read_text(encoding='utf-8'))
     with open(E/'propranolol_parrot_standardized.csv',encoding='utf-8-sig',newline='') as f: par=list(csv.DictReader(f))
@@ -66,7 +66,7 @@ def main():
     heading(d,'3. AiZynthFinder 합성 경로 제안'); para(d,'AiZynthFinder는 최종 구조를 retrosynthesis template로 분해해 후보 경로를 생성했다. 선택한 경로는 두 단계로 구성되며, 1단계는 Isopropylamine과 Ethylene oxide로 Chlorohydrin candidate를 만들고, 2단계는 이를 1-Naphthol과 결합해 Target ether product를 형성한다. 정책 확률은 반응 template 선택 지표이며 수율과 동일하지 않다.')
     d.add_picture(str(ROOT/'report/figure/figure_2_detailed_reactions.png'),width=Inches(7.0)); d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER; para(d,'Figure 2. 세부 반응 정보 시각화')
     table(d,['단계','반응물 + 반응물 → 생성물','표준화 SMILES'],[['1','Isopropylamine + Ethylene oxide → Chlorohydrin candidate','CC(C)N.C1CO1>>CC(C)NCC(O)CCl'],['2','Chlorohydrin candidate + 1-Naphthol → Target ether product','CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12']], [0.55,3.35,3.1])
-    heading(d,'4. SynthEx 미실행 사유'); para(d,'SynthEx는 Gemini API 자격 증명과 실행 자산이 उपलब्ध하지 않아 실행하지 않았다. 따라서 SynthEx 결과를 다른 도구의 결과로 대체하지 않았다.')
+    heading(d,'4. SynthEx 미실행 사유'); para(d,'SynthEx는 Gemini API 자격 증명과 실행에 필요한 자산을 사용할 수 없어 실행하지 않았다. 따라서 SynthEx 결과를 다른 도구의 결과로 대체하지 않았다.')
     heading(d,'5. 반응 표준화 과정과 결과'); para(d,'AiZynthFinder가 출력한 product>>precursors 표기를 downstream 도구가 사용하는 reactants>>product로 뒤집고, 각 단계의 반응물 순서를 정리한 뒤 SMILES 파싱을 확인했다. 이후 ASKCOS, Parrot, rxn_yields, DRFP에 동일한 순방향 반응 표현을 사용했다.')
     heading(d,'6. ASKCOS·Parrot 조건 예측 및 조건 정리'); para(d,'두 모델은 score 체계와 조건 표현 방식이 달라 raw score를 합산하지 않았다. 아래 표에서 ASKCOS score와 Parrot score는 각 모델 내부 ranking 값으로만 읽고, 최종 비교는 기능적 역할과 chemical family를 기준으로 했다.')
     cr=conditions(E)
