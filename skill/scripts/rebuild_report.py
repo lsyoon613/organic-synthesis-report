@@ -38,7 +38,8 @@ def para(d,text,bold=False):
     p=d.add_paragraph(); p.paragraph_format.space_after=Pt(3); p.paragraph_format.line_spacing=1.02
     r=p.add_run(text); r.font.name='Malgun Gothic'; r._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); r.font.size=Pt(9.5); r.bold=bold; return p
 def heading(d,text,level=1):
-    p=d.add_heading(text,level); p.paragraph_format.space_before=Pt(5); p.paragraph_format.space_after=Pt(2); p.runs[0].font.color.rgb=blue; p.runs[0].font.name='Malgun Gothic'; p.runs[0]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); return p
+    p=d.add_heading(text,level); p.paragraph_format.space_before=Pt(5 if level==1 else 3); p.paragraph_format.space_after=Pt(2); p.paragraph_format.left_indent=Inches(0 if level==1 else .18)
+    p.runs[0].font.color.rgb=blue; p.runs[0].font.name='Malgun Gothic'; p.runs[0]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); p.runs[0].font.size=Pt(12 if level==1 else 10.5); p.runs[0].bold=True; return p
 def conditions(path):
     ask=json.loads((E/'propranolol_askcos_standardized.json').read_text(encoding='utf-8'))
     with open(E/'propranolol_parrot_standardized.csv',encoding='utf-8-sig',newline='') as f: par=list(csv.DictReader(f))
@@ -84,6 +85,8 @@ def main():
     heading(d,'10. MOPAC 전자구조 분석'); table(d,['항목','정의','결과'],[['Heat of formation','분자 생성 엔탈피','-48.06705 kcal/mol'],['HOMO / LUMO','최고 점유·최저 비점유 분자궤도','-8.391 / -0.315 eV'],['HOMO-LUMO gap','두 궤도 에너지 차이','8.076 eV'],['Dipole moment','전하 분포의 방향성과 크기','1.348 D'],['Gradient norm','구조 최적화 에너지 기울기 크기','0.6073'],['상태','SCF·종료·정지점 확인','SCF field achieved; Job ended normally; Heat of formation stationary']],[1.35,3.45,2.2])
     para(d,'PM7 계산은 반경험적 Hamiltonian을 사용한다. SCF field achieved는 자기일관장 반복이 수렴했다는 뜻이고, Job ended normally은 오류 없이 정상 종료되었다는 뜻이다. Heat of formation stationary는 생성 엔탈피가 최적화 과정에서 정지점에 도달했다는 뜻이다. MOPAC 수치를 수율로 직접 변환하지 않고 전자구조와 구조 안정성의 보조 근거로 해석했다.')
     heading(d,'11. Hard gate 적용'); para(d,'Hard gate는 치명적인 결격 사항만 제거한다. SMILES 파싱 실패, 반응 전후가 변하지 않는 no-op, MOPAC SCF 실패처럼 후속 분석이 불가능한 경우가 대상이다. EPI Suite의 일반적인 휘발성·녹는점·용해도 경고는 hard gate가 아니라 물질별 취급 주의사항으로 남겼다.')
-    heading(d,'12. 단일 경로 검토와 최종 추천'); para(d,'이번 분석에는 독립적인 대안 경로가 추가로 남아 있지 않으므로 가중합 score와 경로 간 Pareto 비교를 임의로 만들지 않았다. 여러 도구가 같은 2단계 경로를 서로 다른 관점에서 검토했다는 점에 의의를 둔다. 우선 검토할 경로는 Figure 2의 Isopropylamine·Ethylene oxide → Chlorohydrin candidate → 1-Naphthol → Target ether product 경로이다. 예측 수율, DRFP 적용범위, MOPAC 정상 종료는 보조 근거이며, 실제 적용 전 조건 검증과 물질별 취급 확인이 필요하다.')
+    heading(d,'12. 연구 의의 및 최종 분석 결론'); para(d,'본 분석은 실제 합성에 들어가기 전에 경로의 반응 연결성, 조건 후보, 단계별 수율, reference reaction과의 적용범위, 전자구조 계산 상태 및 물질별 취급 요소를 한 번에 점검할 수 있다는 의의가 있다. 따라서 실험 전에 예상되는 취급 부담과 조건 검증 항목을 미리 확인하고, 후속 실험에서 우선적으로 검토할 변수와 실패 가능성을 줄이는 데 활용할 수 있다.')
+    table(d,['검토 항목','최종 분석 요약'],[['합성 경로','Isopropylamine + Ethylene oxide → Chlorohydrin candidate; 이후 1-Naphthol과 결합해 Target ether product 형성'],['합성 조건','1단계는 극성 용매·amine–epoxide 개환 기능, 2단계는 NaOH/KOH와 ethanol·water 계열의 phenoxide 형성 기능을 중심으로 비교'],['산출율','1단계 20.38%, 2단계 58.64%, 경로 geometric mean 약 34.63%'],['DRFP','1단계 top-1/top-5 평균 0.1818/0.1432, 2단계 0.2353/0.1781; reference set 5,000개'],['MOPAC','PM7 계산 정상 종료; HOMO–LUMO gap 8.076 eV; 수율 변환값이 아닌 전자구조 보조 근거'],['EPI Suite','Ethylene oxide 밀폐·환기·저온 주입, Isopropylamine 증기 노출, Chlorohydrin 상분리, 고체 물질의 투입·용해·분리 확인']], [1.25,5.75])
+    para(d,'최종적으로 우선 검토할 경로는 Figure 2의 2단계 경로이다. 이 결론은 단일 지표의 수치만으로 결정한 것이 아니라, 반응 구조의 연결성, 조건 모델의 기능적 일치, 수율 screening, DRFP 적용범위, MOPAC 정상 계산 및 EPI Suite 취급 주의사항을 함께 검토한 결과이다. EPI Suite의 주의사항은 합성 불가능성을 뜻하지 않으며, 실제 합성 전에는 밀폐·환기, 저온 주입, 용해도·상분리 및 고체 취급 조건을 별도로 확인해야 한다.')
     d.save(OUT)
 if __name__=='__main__': main()
