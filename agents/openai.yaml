@@ -1,0 +1,3 @@
+interface:
+  display_name: "Organic Synthesis Report"
+  short_description: "Write an organic synthesis report from experiment outputs"

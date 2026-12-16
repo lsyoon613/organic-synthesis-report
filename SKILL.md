@@ -1,0 +1,46 @@
+---
+name: organic-synthesis-report
+description: Write a Korean organic-synthesis planning report from an already completed experiment folder containing route, condition, yield, DRFP, EPI Suite, and MOPAC outputs. Do not create or rerun experiments.
+metadata:
+  short-description: Generate a reproducible Korean synthesis report from experiment outputs
+---
+
+# Synthesis report from experiment outputs
+
+Use this skill only when the user asks for a report from an existing experiment folder. The skill does not run AiZynthFinder, SynthEx, ASKCOS, Parrot, rxn_yields, DRFP, EPI Suite, or MOPAC, and it does not create experiment results. It reads existing files, reports missing outputs transparently, and writes a DOCX report (and PDF when conversion is available).
+
+## Input
+
+Use the experiment folder supplied by the user. If no path is supplied, use the current project's `experiment` folder only when it can be identified unambiguously. Read the files listed in [references/experiment-schema.md](references/experiment-schema.md). Never invent missing model outputs or experimental yields.
+
+## Required report behavior
+
+- Write in Korean, within 10 pages unless the user requests another limit.
+- Use connected prose. End sentences with natural prose endings such as `~한다`, `~하였다`, or `~이다`; do not write section content as noun-ending fragments.
+- Use one accent color throughout the report in addition to black. The default accent is dark blue `#1F4E79`.
+- Include molecular structure images and a reaction figure showing each step as `A + B → C`; do not present the main synthesis route only as a table.
+- Explain that AiZynthFinder outputs were standardized from retrosynthesis `product>>precursors` to forward `reactants>>product` before downstream models were used.
+- Clearly separate model-native outputs from project-defined interpretation and scoring.
+- Inspect all matching artifacts before drafting. If a DRFP similarity artifact or EPI Suite export exists, it must be reported with its input, reference-set definition, calculated values, and interpretation; it must not be summarized merely as “additional analysis needed.”
+- Treat ASKCOS and Parrot raw scores as non-comparable. Compare their top-k conditions by exact match, chemical-family match, or functional-role match, and report alternatives rather than forcing one condition.
+- Treat EPI Suite as a separate Korean handling discussion, not as a primary route-selection score or definitive reaction-impossibility classifier. The report may explain the property results in connected prose rather than forcing categorical labels. A boiling point below reaction temperature is a volatility/reflux warning, not automatic route deletion. In the final route recommendation, append practical cautions such as the need for closed ventilation, low-temperature addition, volatility-loss control, or solid dissolution checks.
+- Treat MOPAC as electronic-structure support, not as a yield predictor. Report SCF/geometry convergence and the calculated quantities with their interpretation.
+- Treat DRFP as a reaction fingerprint and reference-space applicability analysis, not as a standalone yield model. Explain Tanimoto comparison as reaction-fingerprint comparison.
+- For DRFP, distinguish fingerprint active-bit counts from reference similarity. Use `*_drfp_similarity.json` when present and report the reference-set size, top-1 similarity, and top-k mean similarity.
+- For EPI Suite, read any exported TXT/CSV/JSON/HTML or clearly named result artifact in the experiment folder. Report MP, BP, vapor pressure, water solubility, logKow, or other available properties with units and state the actual input SMILES. If no EPI Suite artifact exists, state that execution was unavailable and do not substitute RDKit, PubChem, or another estimator as EPI Suite output.
+- Keep EPI handling discussion separate from route selection. Only an explicitly uncontrollable process hazard may create a hold flag; ordinary volatility, melting-point, or solubility observations remain explanatory annotations and do not automatically delete a route. The conclusion should recommend the best-supported route first and then explain the relevant material-handling precautions in the same prose paragraph.
+- Apply hard gates before soft scoring. A fatal parsing failure or MOPAC SCF failure is removed or placed on hold; ordinary uncertainty is reported as a warning or soft penalty.
+- Use route-level geometric mean for sequential predicted yields. Present the proposed weighted score as a project-defined ranking rule, never as an official score from any upstream model.
+- If SynthEx was not run, include one sentence explaining the actual reason, such as missing Gemini API credentials or unavailable runtime assets.
+
+## Required sections
+
+Use the user's requested order: workflow and scoring, target selection, route proposal, reaction standardization, condition prediction and consolidation, EPI Suite assessment, rxn_yields, DRFP, MOPAC, hard gates, and soft scoring/Pareto comparison. Finish with a concise conclusion that identifies one highest-priority route only when the available evidence supports that choice; otherwise label the result as provisional.
+
+## Reproducibility
+
+Record the experiment path, filenames used, model names, available run status, standardized reaction SMILES, and any missing or failed tools. Link or cite local artifacts in the document where practical. Do not silently replace a failed model with a literature route.
+
+## Reference
+
+Read [references/experiment-schema.md](references/experiment-schema.md) before drafting. Use [scripts/build_report.py](scripts/build_report.py) when it is present and appropriate; patch it for the actual experiment path rather than recreating the report workflow from scratch.
