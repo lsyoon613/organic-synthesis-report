@@ -11,7 +11,7 @@ Use this skill only when the user asks for a report from an existing experiment 
 
 ## Input
 
-Use the experiment folder supplied by the user. If no path is supplied, use the current project's `experiment` folder only when it can be identified unambiguously. Read the files listed in [references/experiment-schema.md](references/experiment-schema.md). Never invent missing model outputs or experimental yields.
+Use the experiment folder supplied by the user. If no path is supplied, use the repository's bundled `experiment/` folder. Read the files listed in [references/experiment-schema.md](references/experiment-schema.md). Never invent missing model outputs or experimental yields.
 
 ## Required report behavior
 

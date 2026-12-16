@@ -1,0 +1,2 @@
+CC(C)N.C1CO1>>CC(C)NCC(O)CCl
+CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12

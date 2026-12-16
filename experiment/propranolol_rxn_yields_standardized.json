@@ -1,0 +1,12 @@
+[
+  {
+    "reaction_smiles": "CC(C)N.C1CO1>>CC(C)NCC(O)CCl",
+    "predicted_yield": 0.20383192598819733,
+    "raw_output": 0.20383192598819733
+  },
+  {
+    "reaction_smiles": "CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+    "predicted_yield": 0.5863792300224304,
+    "raw_output": 0.5863792300224304
+  }
+]
