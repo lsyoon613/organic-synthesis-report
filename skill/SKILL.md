@@ -72,3 +72,19 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - End the report with a research-significance paragraph, a compact final-analysis summary table, and a reproducibility table listing every tool/model, purpose, input format, output format, repository path, performance, and execution failures or limitations.
 - Include inventory or stock-source information only when the experiment artifacts explicitly record it. If inventory status, supplier, or database provenance is absent or ambiguous, omit the inventory field and do not infer ZINC, supplier, or purchase availability.
 - Do not generate a new PNG for the final summary table during each report build. Reuse the PNG files already stored under `report/figure/`; report-generation scripts should load those saved figures rather than recreating or replacing them.
+
+## Canonical example contract
+
+- Treat the repository's existing `report/propranolol_synthesis_report.docx` as the canonical visual and structural example. Inspect it before writing a new report and reproduce its compact table style, dark-blue accent, figure placement, heading hierarchy, and prose density.
+- The final report must be a clean rebuild from the current skill, not an old report with a correction section appended. Never add headings such as `보강`, `추가 해석`, `출력 상세 보강`, or `최종 결론 보완` after the conclusion. Replace the content under the relevant numbered section instead.
+- Use this exact final section order unless an artifact is genuinely missing: (1) workflow and scoring, (2) target selection, (3) AiZynthFinder route, (4) SynthEx status, (5) reaction standardization, (6) ASKCOS·Parrot conditions, (7) EPI Suite, (8) rxn_yields, (9) DRFP, (10) MOPAC, (11) hard gate, (12) research significance and final conclusion, (13) tool/reproducibility summary. If only one route is available, omit arbitrary soft-score/Pareto ranking rather than inventing a comparison section.
+- Subsection labels such as `1단계 조건 후보 비교` and `1단계 top-5 reference 결과` must be ordinary indented body paragraphs with bold dark-blue text at body size. Do not use Heading 2, list styles, automatic numbering, or bullet styles for these labels.
+- Every table must use explicit column widths in document units. Do not use equal-width columns by default. Make the first index/category column only as wide as its longest label, give explanatory/result columns the remaining width, set compact cell margins, and minimize wrapping. After generation, inspect every table's widths and confirm that no short index column consumes half the page.
+- The ASKCOS·Parrot section must contain exactly two step-specific side-by-side tables followed immediately by each step's interpretation. The DRFP section must contain the individual top-5 table(s) and the mean in the same section. The MOPAC section must contain the definition column and Korean terminology explanations in the same section.
+- The final section must contain research significance, one integrated final-analysis summary table, and the reproducibility table. Do not repeat the same conclusion as a free-standing appended section.
+
+## Completion checks before handoff
+
+- Reopen the generated DOCX and list its headings. Confirm there are no headings after the reproducibility summary and no duplicate correction/appendix sections.
+- Count the tables and inspect their column widths. Reject the output if tables use equal widths despite unequal content or if a short category/index column is oversized.
+- Confirm the document contains the stored `report/figure/` images, contains no inferred inventory information, and remains within ten pages when rendered.
