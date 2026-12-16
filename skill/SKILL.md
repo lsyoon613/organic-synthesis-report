@@ -51,3 +51,14 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - Optimize table column widths to minimize unused margins and excessive line wrapping. Bold the first category/index column and other important values or conclusions in tables and prose.
 - Keep titles and section headings bold and readable, with moderate size differences. Prefer a single-line title when the page width permits.
 - Publish exactly one final report at `report/propranolol_synthesis_report.docx`; remove superseded or `Revised`-suffixed report files before publishing.
+
+## Expanded analysis and figure requirements
+
+- Treat the final DOCX as a reusable example report rather than a compound-specific title page; do not put a target compound name in the report title.
+- Store all report figures under `report/figure/` and load them from there in the DOCX. Number captions sequentially as `Figure 1. ...`, `Figure 2. ...`, and so on.
+- Put the workflow figure immediately below the workflow/scoring section heading. Use a compact one-row layout for six nodes or a clean two-row/U-shaped layout with connectors aligned to node edge centers; do not allow clipping or large empty box padding.
+- Include a detailed reaction figure and table with reaction SMILES, material names, inventory/source status, AiZynthFinder policy probability when available, and a cautious reaction-type interpretation. Explain that policy probability is not yield.
+- Before reporting any model output, briefly explain its input, computation or comparison concept, output meaning, and limitations. For ASKCOS and Parrot, report their separate raw candidates and compare functional roles or chemical families without adding raw scores.
+- For EPI Suite, describe the output as material-specific handling precautions. Separate BP, MP, VP, solubility and handling columns rather than compressing all values into one cell.
+- For rxn_yields, explain reaction input, predicted-yield output, sequential geometric mean, and why predictions are screening evidence rather than measured yields. For DRFP, explain fingerprint generation, reference-reaction comparison, active-bit counts, Tanimoto similarity, and how similarity informs applicability rather than yield.
+- Increase body text size where possible while remaining within ten pages, and keep table margins compact with bold category columns and key values.
