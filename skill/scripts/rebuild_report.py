@@ -81,12 +81,24 @@ def main():
     heading(d,'9. DRFP fingerprint 및 reference reaction similarity'); dr=json.loads((E/'propranolol_drfp_similarity.json').read_text(encoding='utf-8')); para(d,'DRFP active bit 수는 fingerprint에서 켜진 bit의 개수이며 Tanimoto similarity와 구분된다. reference set은 중복 제거 후 고정 seed로 추출한 USPTO yield 데이터 5,000개 반응이다.')
     for i,x in enumerate(dr,1):
         rows=[(j,f"{z['similarity']:.4f}",f"{z['yield']:.1f}%") for j,z in enumerate(x['top10'][:5],1)]; rows.append(('top-5 평균',f"{x['top5_mean_similarity']:.4f}",'—')); heading(d,f'{i}단계 top-5 reference 결과',2); table(d,['순위','Tanimoto similarity','reference yield'],rows,[1.2,2.0,1.7])
-    para(d,'1단계 top-1은 0.1818, top-5 평균은 0.1432이고 2단계 top-1은 0.2353, top-5 평균은 0.1781이다. 2단계가 reference reaction space에 상대적으로 더 가까운 fingerprint를 보였다는 뜻이며, 수율을 직접 보장하는 값은 아니다.')
+    para(d,'1단계 top-1은 0.1818, top-5 평균은 0.1432이고 2단계 top-1은 0.2353, top-5 평균은 0.1781이다. 2단계가 reference reaction space에 상대적으로 더 가까운 fingerprint를 보였다는 뜻이며, 수율을 직접 보장하는 값은 아니다. 두 단계 모두 Tanimoto similarity가 전반적으로 낮은 편이므로 reference reaction space와의 구조적 유사성이 제한적이라는 점에 주의해야 한다.')
     heading(d,'10. MOPAC 전자구조 분석'); table(d,['항목','정의','결과'],[['Heat of formation','분자 생성 엔탈피','-48.06705 kcal/mol'],['HOMO / LUMO','최고 점유·최저 비점유 분자궤도','-8.391 / -0.315 eV'],['HOMO-LUMO gap','두 궤도 에너지 차이','8.076 eV'],['Dipole moment','전하 분포의 방향성과 크기','1.348 D'],['Gradient norm','구조 최적화 에너지 기울기 크기','0.6073'],['상태','SCF·종료·정지점 확인','SCF field achieved; Job ended normally; Heat of formation stationary']],[1.35,3.45,2.2])
     para(d,'PM7 계산은 반경험적 Hamiltonian을 사용한다. SCF field achieved는 자기일관장 반복이 수렴했다는 뜻이고, Job ended normally은 오류 없이 정상 종료되었다는 뜻이다. Heat of formation stationary는 생성 엔탈피가 최적화 과정에서 정지점에 도달했다는 뜻이다. MOPAC 수치를 수율로 직접 변환하지 않고 전자구조와 구조 안정성의 보조 근거로 해석했다.')
     heading(d,'11. Hard gate 적용'); para(d,'Hard gate는 치명적인 결격 사항만 제거한다. SMILES 파싱 실패, 반응 전후가 변하지 않는 no-op, MOPAC SCF 실패처럼 후속 분석이 불가능한 경우가 대상이다. EPI Suite의 일반적인 휘발성·녹는점·용해도 경고는 hard gate가 아니라 물질별 취급 주의사항으로 남겼다.')
     heading(d,'12. 연구 의의 및 최종 분석 결론'); para(d,'본 분석은 실제 합성에 들어가기 전에 경로의 반응 연결성, 조건 후보, 단계별 수율, reference reaction과의 적용범위, 전자구조 계산 상태 및 물질별 취급 요소를 한 번에 점검할 수 있다는 의의가 있다. 따라서 실험 전에 예상되는 취급 부담과 조건 검증 항목을 미리 확인하고, 후속 실험에서 우선적으로 검토할 변수와 실패 가능성을 줄이는 데 활용할 수 있다.')
     table(d,['검토 항목','최종 분석 요약'],[['합성 경로','Isopropylamine + Ethylene oxide → Chlorohydrin candidate; 이후 1-Naphthol과 결합해 Target ether product 형성'],['합성 조건','1단계는 극성 용매·amine–epoxide 개환 기능, 2단계는 NaOH/KOH와 ethanol·water 계열의 phenoxide 형성 기능을 중심으로 비교'],['산출율','1단계 20.38%, 2단계 58.64%, 경로 geometric mean 약 34.63%'],['DRFP','1단계 top-1/top-5 평균 0.1818/0.1432, 2단계 0.2353/0.1781; reference set 5,000개'],['MOPAC','PM7 계산 정상 종료; HOMO–LUMO gap 8.076 eV; 수율 변환값이 아닌 전자구조 보조 근거'],['EPI Suite','Ethylene oxide 밀폐·환기·저온 주입, Isopropylamine 증기 노출, Chlorohydrin 상분리, 고체 물질의 투입·용해·분리 확인']], [0.95,6.35])
     para(d,'최종적으로 우선 검토할 경로는 Figure 2의 2단계 경로이다. 이 결론은 단일 지표의 수치만으로 결정한 것이 아니라, 반응 구조의 연결성, 조건 모델의 기능적 일치, 수율 screening, DRFP 적용범위, MOPAC 정상 계산 및 EPI Suite 취급 주의사항을 함께 검토한 결과이다. EPI Suite의 주의사항은 합성 불가능성을 뜻하지 않으며, 실제 합성 전에는 밀폐·환기, 저온 주입, 용해도·상분리 및 고체 취급 조건을 별도로 확인해야 한다.')
+    heading(d,'13. 사용 도구와 재현성 요약'); para(d,'모든 결과는 GitHub 저장소의 experiment 폴더에 저장된 기존 출력 파일을 읽어 정리했다. 아래 표는 각 도구의 목적, 입력·출력 형식, 확인된 성능 또는 실행 과정의 제한사항을 요약한 것이다.')
+    table(d,['도구·모델','사용 목적','입력 형식','출력 형식','성능·실행 과정의 비고'],[
+        ['AiZynthFinder','retrosynthesis 합성 경로 생성','표적 SMILES','product>>precursors 경로, 정책 확률, 재고 상태','14개 후보 중 검토 경로 선정; 이후 reactants>>product로 표준화'],
+        ['SynthEx','추가 경로 탐색','표적 구조·생성형 모델 자격 증명','추가 합성 경로','Gemini API 자격 증명과 실행 자산을 사용할 수 없어 미실행'],
+        ['ASKCOS','단일 경로의 합성 조건 제안','단계별 reaction SMILES','reagent·solvent·catalyst·temperature·score 후보','단계별 top-k 출력; score는 Parrot과 직접 합산하지 않음'],
+        ['Parrot','단일 경로의 합성 조건 제안','단계별 reaction SMILES','top-k 조건과 ranking score CSV','조건 역할은 비교 가능하지만 score 체계가 달라 raw score 비교 불가'],
+        ['rxn_yields','단계 및 경로 산출율 계산','표준화 reaction SMILES','단계별 예측 수율(%)·geometric mean','20.38%, 58.64%, 약 34.63%; 실험 수율이 아닌 screening 예측'],
+        ['DRFP','reference reaction과의 적용범위 평가','reactants>>product 반응식','active bit·top-k Tanimoto·reference yield','5,000개 reference set; similarity가 낮아 해석에 주의'],
+        ['EPI Suite','물성 및 물질별 취급 주의사항','물질별 SMILES','BP·MP·VP·용해도 등 물성값','경로 삭제 점수가 아니며 일반적인 취급 경고로 해석'],
+        ['MOPAC PM7','전자구조·구조 안정성 보조 분석','분자 구조 및 PM7 계산 입력','Heat of formation·HOMO/LUMO·gap·dipole·SCF 상태','SCF field achieved·Job ended normally 확인; 수율로 변환하지 않음']],
+        [.9,1.25,1.25,1.55,2.35])
+    para(d,'저장소 경로: https://github.com/lsyoon613/organic-synthesis-report. 분석은 새로운 실험이나 모델 실행을 수행하지 않고 기존 experiment 결과만 사용했으며, SynthEx 미실행과 낮은 DRFP similarity는 최종 해석의 제한사항으로 기록했다.')
     d.save(OUT)
 if __name__=='__main__': main()
