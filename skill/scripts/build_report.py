@@ -1,4 +1,5 @@
 import argparse,csv,json
+from io import BytesIO
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches,Pt,RGBColor
@@ -31,7 +32,8 @@ def tab(d,hs,rows):
    if cs.index(c)==0:
     for r in c.paragraphs[0].runs:r.bold=True
  return t
-def mi(s):return Draw.MolToImage(Chem.MolFromSmiles(s),size=(360,220))
+def mi(s):
+ img=Draw.MolToImage(Chem.MolFromSmiles(s),size=(460,260)); b=BytesIO(); img.save(b,format='PNG'); b.seek(0); return plt.imread(b)
 def route(p,rs):
  fig,aa=plt.subplots(2,1,figsize=(15,8))
  for i,(ax,x) in enumerate(zip(aa,rs)):
@@ -48,15 +50,16 @@ def flow(p):
    nx,ny=pos[i+1];ax.add_patch(FancyArrowPatch((x+(0.105 if nx>x else -0.105),y+(0 if nx==x else 0)),(nx-(0.105 if nx>x else -0.105),ny),connectionstyle='arc3,rad=0.0',arrowstyle='-|>',mutation_scale=16,color=B,lw=1.5))
  plt.savefig(p,dpi=180,bbox_inches='tight');plt.close(fig)
 def route_refined(p,rs):
- fig,aa=plt.subplots(2,1,figsize=(15,8.2)); fig.patch.set_facecolor('white')
+ fig,aa=plt.subplots(2,1,figsize=(15,8),dpi=180); fig.patch.set_facecolor('white')
  labels=[(['Isopropylamine','Ethylene oxide'],'Chlorohydrin candidate'),(['Chlorohydrin candidate','1-Naphthol'],'Target ether product')]
  for i,(ax,x) in enumerate(zip(aa,rs)):
-  ax.axis('off'); left,right=x.split('>>'); parts=left.split('.'); xs=[.13,.40]
-  ax.text(.02,.91,f'Step {i+1}',fontsize=14,color=B,weight='bold'); ax.text(.13,.91,'AiZynthFinder reaction candidate | policy probability is not yield',fontsize=9,color='#4B6380')
+  ax.set_xlim(0,16); ax.set_ylim(0,5); ax.axis('off'); ax.add_patch(plt.Rectangle((.15,.22),15.7,4.5,fc='white',ec='#D7E5F2',lw=1.3))
+  left,right=x.split('>>'); parts=left.split('.'); xs=[1.8,5.3]
+  ax.text(.4,4.35,f'{i+1}단계',fontsize=13,color=B,weight='bold',va='center'); ax.text(1.55,4.35,'AiZynthFinder 반응 후보',fontsize=9,color='#4B6380',va='center')
   for z,sm,n in zip(xs,parts,labels[i][0]):
-   ax.imshow(mi(sm),extent=(z-.10,z+.10,.34,.72)); ax.text(z,.25,n,ha='center',fontsize=10,color=B,weight='bold'); ax.text(z,.18,sm,ha='center',va='top',fontsize=6.5,family='monospace'); ax.text(z,.10,'Inventory: not separately recorded',ha='center',va='top',fontsize=6,color='#4B6380')
-  ax.text(.49,.53,'+',fontsize=23,ha='center',color=B); ax.annotate('',xy=(.75,.53),xytext=(.56,.53),arrowprops=dict(arrowstyle='-|>',lw=2.2,color=B)); ax.imshow(mi(right),extent=(.78,.98,.34,.72)); ax.text(.88,.25,labels[i][1],ha='center',fontsize=10,color=B,weight='bold'); ax.text(.88,.18,right,ha='center',va='top',fontsize=6.5,family='monospace')
- plt.tight_layout(); fig.savefig(p,dpi=180,bbox_inches='tight'); plt.close(fig)
+   ax.imshow(mi(sm),extent=(z-1.55,z+1.55,1.75,3.9),aspect='auto',origin='upper'); ax.text(z,1.48,n,ha='center',fontsize=9.5,color=B,weight='bold'); ax.text(z,1.08,sm,ha='center',va='top',fontsize=6.3,family='monospace',color='#4B6380')
+  ax.text(3.55,2.7,'+',fontsize=24,ha='center',va='center',color=B); ax.annotate('',xy=(10.35,2.7),xytext=(6.7,2.7),arrowprops=dict(arrowstyle='-|>',lw=2,color=B)); ax.imshow(mi(right),extent=(11.27,14.37,1.85,3.7),aspect='auto',origin='upper'); ax.text(12.82,1.40,labels[i][1],ha='center',fontsize=10,color=B,weight='bold'); ax.text(12.82,1.00,right,ha='center',va='top',fontsize=6.5,family='monospace',color='#4B6380'); ax.text(12.82,.62,'표준화 reaction SMILES 기준',ha='center',fontsize=6.5,color='#4B6380')
+ plt.subplots_adjust(top=.98,bottom=.07,hspace=.16); fig.text(.5,.012,'Figure 2. 세부 반응 정보 시각화',ha='center',va='bottom',fontsize=14,weight='bold',color=B); fig.savefig(p,dpi=180,bbox_inches='tight'); plt.close(fig)
 def flow_refined(p):
  fig,ax=plt.subplots(figsize=(14,5),dpi=180); ax.set_xlim(0,14); ax.set_ylim(.25,6.5); ax.axis('off')
  ss=[('입력','SMILES'),('AiZynthFinder','합성 경로 생성'),('표준화','역합성 → 순방향'),('ASKCOS·Parrot','합성 조건 제안'),('rxn_yields','수율 예측'),('DRFP','reference 유사도'),('EPI Suite','물성·취급'),('MOPAC','전자구조'),('hard gate · soft score','Pareto 비교 · 최종 추천')]
