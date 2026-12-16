@@ -9,8 +9,11 @@ from docx.oxml.ns import qn
 from rdkit import Chem
 from rdkit.Chem import Draw
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 from matplotlib.patches import FancyBboxPatch,FancyArrowPatch
 B='#1F4E79'; BR=RGBColor(31,78,121)
+if Path('C:/Windows/Fonts/malgun.ttf').exists():
+ font_manager.fontManager.addfont('C:/Windows/Fonts/malgun.ttf'); plt.rcParams['font.family']='Malgun Gothic'
 def sh(c):
  p=c._tc.get_or_add_tcPr(); x=OxmlElement('w:shd'); x.set(qn('w:fill'),B); p.append(x)
 def tab(d,hs,rows):
