@@ -44,3 +44,10 @@ Record the experiment path, filenames used, model names, available run status, s
 ## Reference
 
 Read [references/experiment-schema.md](references/experiment-schema.md) before drafting. Use [scripts/build_report.py](scripts/build_report.py) when it is present and appropriate; patch it for the actual experiment path rather than recreating the report workflow from scratch.
+
+## Layout and publishing preferences
+
+- Use a compact two-row or U-shaped workflow figure when a single row is too wide. Give each node a bold, slightly larger Korean main label and a smaller Korean summary phrase below it.
+- Optimize table column widths to minimize unused margins and excessive line wrapping. Bold the first category/index column and other important values or conclusions in tables and prose.
+- Keep titles and section headings bold and readable, with moderate size differences. Prefer a single-line title when the page width permits.
+- Publish exactly one final report at `report/propranolol_synthesis_report.docx`; remove superseded or `Revised`-suffixed report files before publishing.
