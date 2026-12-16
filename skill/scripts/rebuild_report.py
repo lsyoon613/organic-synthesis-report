@@ -38,6 +38,10 @@ def para(d,text,bold=False):
     p=d.add_paragraph(); p.paragraph_format.space_after=Pt(3); p.paragraph_format.line_spacing=1.02
     r=p.add_run(text); r.font.name='Malgun Gothic'; r._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); r.font.size=Pt(9.5); r.bold=bold; return p
 def heading(d,text,level=1):
+    if level==2:
+        p=d.add_paragraph(); p.paragraph_format.space_before=Pt(3); p.paragraph_format.space_after=Pt(2); p.paragraph_format.left_indent=Inches(.18)
+        r=p.add_run(text); r.font.name='Malgun Gothic'; r._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); r.font.size=Pt(9.5); r.bold=True; r.font.color.rgb=blue
+        return p
     p=d.add_heading(text,level); p.paragraph_format.space_before=Pt(5 if level==1 else 3); p.paragraph_format.space_after=Pt(2); p.paragraph_format.left_indent=Inches(0 if level==1 else .18)
     p.runs[0].font.color.rgb=blue; p.runs[0].font.name='Malgun Gothic'; p.runs[0]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); p.runs[0].font.size=Pt(12 if level==1 else 9.5); p.runs[0].bold=True; return p
 def conditions(path):
