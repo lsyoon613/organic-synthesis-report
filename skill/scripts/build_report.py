@@ -58,11 +58,17 @@ def route_refined(p,rs):
   ax.text(.49,.53,'+',fontsize=23,ha='center',color=B); ax.annotate('',xy=(.75,.53),xytext=(.56,.53),arrowprops=dict(arrowstyle='-|>',lw=2.2,color=B)); ax.imshow(mi(right),extent=(.78,.98,.34,.72)); ax.text(.88,.25,labels[i][1],ha='center',fontsize=10,color=B,weight='bold'); ax.text(.88,.18,right,ha='center',va='top',fontsize=6.5,family='monospace')
  plt.tight_layout(); fig.savefig(p,dpi=180,bbox_inches='tight'); plt.close(fig)
 def flow_refined(p):
- fig,ax=plt.subplots(figsize=(14,3.1)); ax.axis('off'); ss=[('Input','SMILES'),('AiZynthFinder','Route generation'),('Standardization','Retro to forward'),('ASKCOS / Parrot','Condition proposal'),('Yield / DRFP / EPI / MOPAC','Multi-metric analysis'),('Hard gate / Soft score','Pareto recommendation')]
+ fig,ax=plt.subplots(figsize=(14,5),dpi=180); ax.set_xlim(0,14); ax.set_ylim(.25,6.5); ax.axis('off')
+ ss=[('입력','SMILES'),('AiZynthFinder','합성 경로 생성'),('표준화','역합성 → 순방향'),('ASKCOS·Parrot','합성 조건 제안'),('rxn_yields','수율 예측'),('DRFP','reference 유사도'),('EPI Suite','물성·취급'),('MOPAC','전자구조'),('hard gate · soft score','Pareto 비교 · 최종 추천')]
+ w,h,g=2.15,1.15,.25; ty,by=3.95,1.75; tx=[.35+i*(w+g) for i in range(5)]; bx=[2.15+i*(w+g) for i in range(4)]; boxes=[]
  for i,(title,sub) in enumerate(ss):
-  x=.08+i*.168; ax.add_patch(FancyBboxPatch((x,.34),.145,.34,boxstyle='round,pad=.015',fc='#EAF1F8',ec=B,lw=1.6)); ax.text(x+.0725,.55,title,ha='center',va='center',fontsize=9,weight='bold',color='#173B60'); ax.text(x+.0725,.45,sub,ha='center',va='center',fontsize=7,color='#4B6380')
-  if i<5: ax.annotate('',xy=(x+.185,.51),xytext=(x+.148,.51),arrowprops=dict(arrowstyle='-|>',lw=1.6,color=B))
- plt.savefig(p,dpi=180,bbox_inches='tight',pad_inches=.08); plt.close(fig)
+  row,col=(0,i) if i<5 else (1,i-5); x=(tx if row==0 else bx)[col]; y=ty if row==0 else by; boxes.append((x,y)); ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle='round,pad=.04',fc='#EAF1F8',ec=B,lw=1.8)); ax.text(x+w/2,y+.73,title,ha='center',va='center',fontsize=9,weight='bold',color='#173B60'); ax.text(x+w/2,y+.35,sub,ha='center',va='center',fontsize=7.7,color='#4B6380')
+ for i in range(4):
+  x,y=boxes[i]; ax.add_patch(FancyArrowPatch((x+w+.03,y+h/2),(boxes[i+1][0]-.03,y+h/2),arrowstyle='-|>',mutation_scale=15,lw=1.6,color=B))
+ x5,y5=boxes[4]; x6,y6=boxes[5]; ax.plot([x5+w/2,x5+w/2,x6+w/2,x6+w/2],[y5,y5-.30,y5-.30,y6+h+.30],color=B,lw=1.6); ax.add_patch(FancyArrowPatch((x6+w/2,y6+h+.30),(x6+w/2,y6+h+.02),arrowstyle='-|>',mutation_scale=15,lw=1.6,color=B))
+ for i in range(5,8):
+  x,y=boxes[i]; ax.add_patch(FancyArrowPatch((x+w+.03,y+h/2),(boxes[i+1][0]-.03,y+h/2),arrowstyle='-|>',mutation_scale=15,lw=1.6,color=B))
+ ax.text(7,.58,'Figure 1. 반응 조건 및 산출율 계산을 반영한 합성 경로 제안 workflow',ha='center',va='center',fontsize=12,weight='bold',color=B); plt.savefig(p,dpi=180,bbox_inches='tight',pad_inches=.08); plt.close(fig)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('experiment');ap.add_argument('-o','--output',required=True);a=ap.parse_args();f=Path(a.experiment);o=Path(a.output);o.parent.mkdir(parents=True,exist_ok=True)
  rs=[x for x in (f/'propranolol_standardized_reactions.txt').read_text(encoding='utf8').splitlines() if x];ys=json.loads((f/'propranolol_rxn_yields_standardized.json').read_text());dr=json.loads((f/'propranolol_drfp_standardized.json').read_text());si=json.loads((f/'propranolol_drfp_similarity.json').read_text());ep=json.loads((f/'propranolol_epi_suite.json').read_text())['inputs']
