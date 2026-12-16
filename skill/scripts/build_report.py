@@ -25,6 +25,8 @@ def tab(d,hs,rows):
    for p in c.paragraphs:
     p.paragraph_format.space_after=Pt(0)
     for r in p.runs:r.font.size=Pt(7)
+   if cs.index(c)==0:
+    for r in c.paragraphs[0].runs:r.bold=True
  return t
 def mi(s):return Draw.MolToImage(Chem.MolFromSmiles(s),size=(360,220))
 def route(p,rs):
@@ -35,19 +37,23 @@ def route(p,rs):
   ax.text(.50,.5,'+',fontsize=24,ha='center',color=B);ax.annotate('',xy=(.77,.5),xytext=(.55,.5),arrowprops=dict(arrowstyle='-|>',lw=2,color=B));ax.text(.66,.62,f'Step {i+1}',ha='center',color=B,weight='bold');ax.imshow(mi(r),extent=(.79,.99,.27,.72));ax.text(.89,.13,r,ha='center',va='top',fontsize=7,family='monospace');ax.text(.02,.88,f'Reaction {i+1}',fontsize=12,color=B,weight='bold')
  plt.tight_layout();fig.savefig(p,dpi=180,bbox_inches='tight');plt.close(fig)
 def flow(p):
- fig,ax=plt.subplots(figsize=(14,2.5));ax.axis('off');ss=['Input\nSMILES','AiZynthFinder\nRoute proposal','Standardization\nretro → forward','ASKCOS·Parrot\nCondition comparison','Yield·DRFP·EPI·MOPAC\nAnalysis','hard gate → soft score\n→ Pareto → Recommendation']
- for i,s in enumerate(ss):
-  x=.02+i*.192;ax.add_patch(FancyBboxPatch((x,.28),.15,.42,boxstyle='round,pad=.02',fc='#EAF1F8',ec=B,lw=1.5));ax.text(x+.075,.49,s,ha='center',va='center',fontsize=9)
-  if i<5:ax.add_patch(FancyArrowPatch((x+.15,.49),(x+.188,.49),arrowstyle='-|>',mutation_scale=15,color=B,lw=1.5))
+ fig,ax=plt.subplots(figsize=(12,4.8));ax.axis('off');ss=[('입력','SMILES'),('AiZynthFinder','합성 경로 생성'),('표준화','역합성 과정 순방향 표준화'),('ASKCOS·Parrot','합성 조건 제안'),('수율·DRFP·EPI·MOPAC','다중 지표 분석'),('hard gate·soft score','Pareto 비교 및 최종 추천')]
+ pos=[(.08,.65),(.36,.65),(.64,.65),(.64,.18),(.36,.18),(.08,.18)]
+ for i,(title,sub) in enumerate(ss):
+  x,y=pos[i];ax.add_patch(FancyBboxPatch((x-.105,y-.09),.21,.18,boxstyle='round,pad=.02',fc='#EAF1F8',ec=B,lw=1.5));ax.text(x,y+.025,title,ha='center',va='center',fontsize=11,weight='bold');ax.text(x,y-.04,sub,ha='center',va='center',fontsize=8)
+  if i<5:
+   nx,ny=pos[i+1];ax.add_patch(FancyArrowPatch((x+(0.105 if nx>x else -0.105),y+(0 if nx==x else 0)),(nx-(0.105 if nx>x else -0.105),ny),connectionstyle='arc3,rad=0.0',arrowstyle='-|>',mutation_scale=16,color=B,lw=1.5))
  plt.savefig(p,dpi=180,bbox_inches='tight');plt.close(fig)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('experiment');ap.add_argument('-o','--output',required=True);a=ap.parse_args();f=Path(a.experiment);o=Path(a.output);o.parent.mkdir(parents=True,exist_ok=True)
  rs=[x for x in (f/'propranolol_standardized_reactions.txt').read_text(encoding='utf8').splitlines() if x];ys=json.loads((f/'propranolol_rxn_yields_standardized.json').read_text());dr=json.loads((f/'propranolol_drfp_standardized.json').read_text());si=json.loads((f/'propranolol_drfp_similarity.json').read_text());ep=json.loads((f/'propranolol_epi_suite.json').read_text())['inputs']
  w=f/'workflow_overview.png';r=f/'report_route_detailed.png';flow(w);route(r,rs);d=Document();sec=d.sections[0];sec.top_margin=Inches(.45);sec.bottom_margin=Inches(.45);sec.left_margin=Inches(.55);sec.right_margin=Inches(.55)
  for s in ['Normal','Title','Heading 1']:d.styles[s].font.name='Malgun Gothic';d.styles[s]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic')
- d.styles['Normal'].font.size=Pt(8.5);d.styles['Heading 1'].font.color.rgb=BR;d.styles['Title'].font.color.rgb=BR
- def h(x):d.add_heading(x,1)
- def p(x):d.add_paragraph(x)
+ d.styles['Normal'].font.size=Pt(8.5);d.styles['Heading 1'].font.color.rgb=BR;d.styles['Heading 1'].font.size=Pt(12);d.styles['Heading 1'].font.bold=True;d.styles['Title'].font.color.rgb=BR;d.styles['Title'].font.size=Pt(18);d.styles['Title'].font.bold=True
+ def h(x):
+  q=d.add_heading(x,1);q.paragraph_format.space_before=Pt(5);q.paragraph_format.space_after=Pt(2)
+ def p(x):
+  q=d.add_paragraph(x);q.paragraph_format.space_after=Pt(3)
  d.add_heading('프로프라놀롤 AI 기반 합성 경로 분석 보고서',0);p('본 보고서는 experiment 폴더에 저장된 결과만 사용해 합성 경로를 비교한 결과이다. 새로운 실험이나 모델 실행은 수행하지 않았다.');d.add_picture(str(w),width=Inches(7));d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER
  h('1. 전체 workflow 및 scoring 방식');p('입력 구조에서 경로를 제안하고, retrosynthesis 표기를 forward 반응으로 표준화한 뒤 조건, 수율, 반응 유사도, 물성·취급 정보, 전자구조를 검토했다. 치명적 실패는 hard gate로 제외하고, 통과한 경로는 프로젝트 정의 soft score와 Pareto 비교로 우선순위를 정했다. ASKCOS와 Parrot raw score는 직접 합산하지 않고 촉매·염기·용매의 기능과 chemical family를 비교했다.');tab(d,['평가축','해석'],[['수율','단계별 예측 수율과 경로 geometric mean'],['조건','기능적 역할과 chemical family 일치도'],['DRFP','reference reaction space와의 Tanimoto 적용범위'],['MOPAC','전자구조·정상 종료의 보조 근거'],['취급','EPI Suite 물성에 따른 운전 주의사항']])
  h('2. 프로프라놀롤 선택 사유');p('프로프라놀롤은 1-naphthol 유래 aryl ether와 amino alcohol 골격을 함께 포함해 경로, 조건, 수율, fingerprint, 물성 및 전자구조 분석을 연결하기에 적합하다. 표적 SMILES는 CC(C)NCC(COC1=CC=CC2=CC=CC=C21)O이다.')
