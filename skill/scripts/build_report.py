@@ -47,10 +47,26 @@ def flow(p):
   if i<5:
    nx,ny=pos[i+1];ax.add_patch(FancyArrowPatch((x+(0.105 if nx>x else -0.105),y+(0 if nx==x else 0)),(nx-(0.105 if nx>x else -0.105),ny),connectionstyle='arc3,rad=0.0',arrowstyle='-|>',mutation_scale=16,color=B,lw=1.5))
  plt.savefig(p,dpi=180,bbox_inches='tight');plt.close(fig)
+def route_refined(p,rs):
+ fig,aa=plt.subplots(2,1,figsize=(15,8.2)); fig.patch.set_facecolor('white')
+ labels=[(['Isopropylamine','Ethylene oxide'],'Chlorohydrin candidate'),(['Chlorohydrin candidate','1-Naphthol'],'Target ether product')]
+ for i,(ax,x) in enumerate(zip(aa,rs)):
+  ax.axis('off'); left,right=x.split('>>'); parts=left.split('.'); xs=[.13,.40]
+  ax.text(.02,.91,f'Step {i+1}',fontsize=14,color=B,weight='bold'); ax.text(.13,.91,'AiZynthFinder reaction candidate | policy probability is not yield',fontsize=9,color='#4B6380')
+  for z,sm,n in zip(xs,parts,labels[i][0]):
+   ax.imshow(mi(sm),extent=(z-.10,z+.10,.34,.72)); ax.text(z,.25,n,ha='center',fontsize=10,color=B,weight='bold'); ax.text(z,.18,sm,ha='center',va='top',fontsize=6.5,family='monospace'); ax.text(z,.10,'Inventory: not separately recorded',ha='center',va='top',fontsize=6,color='#4B6380')
+  ax.text(.49,.53,'+',fontsize=23,ha='center',color=B); ax.annotate('',xy=(.75,.53),xytext=(.56,.53),arrowprops=dict(arrowstyle='-|>',lw=2.2,color=B)); ax.imshow(mi(right),extent=(.78,.98,.34,.72)); ax.text(.88,.25,labels[i][1],ha='center',fontsize=10,color=B,weight='bold'); ax.text(.88,.18,right,ha='center',va='top',fontsize=6.5,family='monospace')
+ plt.tight_layout(); fig.savefig(p,dpi=180,bbox_inches='tight'); plt.close(fig)
+def flow_refined(p):
+ fig,ax=plt.subplots(figsize=(14,3.1)); ax.axis('off'); ss=[('Input','SMILES'),('AiZynthFinder','Route generation'),('Standardization','Retro to forward'),('ASKCOS / Parrot','Condition proposal'),('Yield / DRFP / EPI / MOPAC','Multi-metric analysis'),('Hard gate / Soft score','Pareto recommendation')]
+ for i,(title,sub) in enumerate(ss):
+  x=.08+i*.168; ax.add_patch(FancyBboxPatch((x,.34),.145,.34,boxstyle='round,pad=.015',fc='#EAF1F8',ec=B,lw=1.6)); ax.text(x+.0725,.55,title,ha='center',va='center',fontsize=9,weight='bold',color='#173B60'); ax.text(x+.0725,.45,sub,ha='center',va='center',fontsize=7,color='#4B6380')
+  if i<5: ax.annotate('',xy=(x+.185,.51),xytext=(x+.148,.51),arrowprops=dict(arrowstyle='-|>',lw=1.6,color=B))
+ plt.savefig(p,dpi=180,bbox_inches='tight',pad_inches=.08); plt.close(fig)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('experiment');ap.add_argument('-o','--output',required=True);a=ap.parse_args();f=Path(a.experiment);o=Path(a.output);o.parent.mkdir(parents=True,exist_ok=True)
  rs=[x for x in (f/'propranolol_standardized_reactions.txt').read_text(encoding='utf8').splitlines() if x];ys=json.loads((f/'propranolol_rxn_yields_standardized.json').read_text());dr=json.loads((f/'propranolol_drfp_standardized.json').read_text());si=json.loads((f/'propranolol_drfp_similarity.json').read_text());ep=json.loads((f/'propranolol_epi_suite.json').read_text())['inputs']
- figdir=f.parent/'report'/'figure';figdir.mkdir(parents=True,exist_ok=True);w=figdir/'figure_1_workflow.png';r=figdir/'figure_2_detailed_reactions.png';flow(w);route(r,rs);d=Document();sec=d.sections[0];sec.top_margin=Inches(.45);sec.bottom_margin=Inches(.45);sec.left_margin=Inches(.55);sec.right_margin=Inches(.55)
+ figdir=f.parent/'report'/'figure';figdir.mkdir(parents=True,exist_ok=True);w=figdir/'figure_1_workflow.png';r=figdir/'figure_2_detailed_reactions.png';flow_refined(w);route_refined(r,rs);d=Document();sec=d.sections[0];sec.top_margin=Inches(.45);sec.bottom_margin=Inches(.45);sec.left_margin=Inches(.55);sec.right_margin=Inches(.55)
  for s in ['Normal','Title','Heading 1']:d.styles[s].font.name='Malgun Gothic';d.styles[s]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic')
  d.styles['Normal'].font.size=Pt(10.5);d.styles['Heading 1'].font.color.rgb=BR;d.styles['Heading 1'].font.size=Pt(12);d.styles['Heading 1'].font.bold=True;d.styles['Title'].font.color.rgb=BR;d.styles['Title'].font.size=Pt(18);d.styles['Title'].font.bold=True
  def h(x):
