@@ -1,0 +1,13 @@
+참고문헌
+
+[1] Genheden, S.; Thakkar, A.; Chadimová, V.; Reymond, J.-L.; Engkvist, O.; Bjerrum, E. AiZynthFinder—A fast, robust and flexible open-source software for retrosynthetic planning. Journal of Cheminformatics 2020, 12, 70. https://doi.org/10.1186/s13321-020-00472-5
+[2] MOPAC. General Description of MOPAC. OpenMOPAC documentation. https://openmopac.net/Manual/mopac2012.html
+[3] EPA. EPI Suite™ Estimation Program Interface. https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface
+[4] Schwaller, P. et al. Molecular Transformer: A Model for Uncertainty-Calibrated Chemical Reaction Prediction. ACS Central Science 2019, 5, 1572–1583. https://doi.org/10.1021/acscentsci.9b00576
+[5] Schwaller, P. et al. Mapping the Space of Chemical Reactions Using Attention-Based Neural Networks. Nature Machine Intelligence 2021, 3, 144–152. https://doi.org/10.1038/s42256-020-00284-w
+[6] Somnath, V. R. et al. Reaction Classification and Yield Prediction using the Differential Reaction Fingerprint DRFP. 2021. https://arxiv.org/abs/2108.01294
+[7] Simm, G. N.; Reiher, M. Predicting feasible organic reaction pathways using heuristically aided quantum chemistry. 2022. PM7/MOPAC-based structure optimization and reaction-path feasibility analysis. https://www.cambridge.org/engage/api-gateway/coe/assets/orp/resource/item/60c73e184c8919ec7cad1d2e/original/predicting-feasible-organic-reaction-pathways-using-heuristically-aided-quantum-chemistry.pdf
+[8] MOPAC. Transition State Location and Reaction Pathway documentation. OpenMOPAC documentation. https://openmopac.net/Manual/
+[9] Tu, Z. et al. ASKCOS: Open-Source, Data-Driven Synthesis Planning. Accounts of Chemical Research 2025. https://doi.org/10.1021/acs.accounts.5c00155
+[10] Wang, X. et al. Generic Interpretable Reaction Condition Predictions with Open Reaction Condition Datasets and Unsupervised Learning of Reaction Center. Journal of Cheminformatics 2023, 15, 96. https://doi.org/10.1186/s13321-023-00765-7
+[11] RXN4Chemistry. rxn_yields documentation and reaction-yield prediction resources. https://rxn4chemistry.github.io/rxn_yields/

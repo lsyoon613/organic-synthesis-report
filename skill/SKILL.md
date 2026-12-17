@@ -15,7 +15,7 @@ Use the experiment folder supplied by the user. If no path is supplied, use the 
 
 ## Required report behavior
 
-- Write in Korean, within 10 pages unless the user requests another limit.
+- Write in Korean, targeting 7–10 rendered pages for the compact course example unless the user requests another limit. Preserve all required evidence while reducing repetition, oversized whitespace, and redundant prose.
 - Use connected prose. End sentences with natural prose endings such as `~한다`, `~하였다`, or `~이다`; do not write section content as noun-ending fragments.
 - Use one accent color throughout the report in addition to black. The default accent is dark blue `#1F4E79`.
 - Include molecular structure images and a reaction figure showing each step as `A + B → C`; do not present the main synthesis route only as a table.
@@ -94,3 +94,19 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - Reopen the generated DOCX and list its headings. Confirm there are no headings after the reproducibility summary and no duplicate correction/appendix sections.
 - Count the tables and inspect their column widths. Reject the output if tables use equal widths despite unequal content or if a short category/index column is oversized.
 - Confirm the document contains the stored `report/figure/` images, contains no inferred inventory information, and remains within ten pages when rendered.
+
+## Revision rules for the compact course example
+
+- Rebuild the example by modifying this skill and its report-building script; do not hand-edit the example DOCX as the primary fix. After each skill revision, regenerate and replace the single canonical DOCX without keeping a backup.
+- Keep the report close to the five-page canonical density. Do not add a prose workflow explanation when Figure 1 already communicates the workflow.
+- Under target selection, explain that propranolol is a familiar antihypertensive and that its simple reactant structures and reaction equations make visual comparison and analysis accessible.
+- Place `figure_2_detailed_reactions.png` inside the AiZynthFinder route subsection, immediately after the route description. Do not place it under target selection and do not regenerate it.
+- The conclusion must be a prose research-significance paragraph followed by a final-analysis summary table; do not repeat the conclusion as a separate long prose block.
+- Remove file names, local paths, artifact paths, report dates, and experiment-folder paths from the published DOCX. Repository identity and repository URL may remain. Do not infer inventory, supplier, or ZINC information.
+- Use the word `fingerprint`, not `분자지문`. For DRFP, print all five reference reaction SMILES in full (wrapping is allowed, truncation with an ellipsis is forbidden), along with reference-set size, individual similarity, and reference yield.
+- Keep SynthEx status to one concise three-sentence paragraph. Do not repeat the same missing-runtime explanation elsewhere.
+- The MOPAC table contains calculated values only. Explain PM7, SCF convergence, normal termination, and stationary heat of formation in prose; do not make a terminology-definition table. Omit wall-clock and CPU time.
+- The reproducibility table has only tool/model, purpose, input, output, and execution status columns. Put performance and limitations in the relevant method subsections, not in that table.
+- If `experiment/references.txt` exists, read it and place its bibliography on the final page. References may include official documentation and peer-reviewed sources. Do not claim that PM7 alone proves synthetic feasibility: reaction-level interpretation requires reactant, intermediate, product, and preferably transition-state or reaction-path calculations.
+- The final-analysis summary table must contain exactly one concise row for each review item: `합성 경로`, `합성 조건`, `수율`, `DRFP`, `MOPAC`, and `EPI Suite`. Do not omit evidence; compress it into the row rather than adding a repeated conclusion paragraph.
+- Review `experiment/references.txt` as a real bibliography input. Include the EPA EPI Suite official page, primary or official documentation for AiZynthFinder, ASKCOS, Parrot, rxn_yields, DRFP, and MOPAC, and a peer-reviewed or scholarly precedent for PM7/MOPAC reaction-path or synthetic-feasibility analysis when available.
