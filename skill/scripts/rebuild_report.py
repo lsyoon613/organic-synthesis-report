@@ -41,7 +41,7 @@ def mopac_values():
   m=re.search(pattern,text,re.I)
   return m.group(1).strip() if m else default
  hfo=find(r'(?:FINAL )?HEAT OF FORMATION\s*=\s*([-+0-9.]+\s*KCAL/MOL)','−48.06705 kcal/mol')
- homo=find(r'HOMO LUMO ENERGIES \(EV\)\s*=\s*([-+0-9.]+)\s+([-+0-9.]+)',None)
+ homo=re.search(r'HOMO LUMO ENERGIES \(EV\)\s*=\s*([-+0-9.]+)\s+([-+0-9.]+)',text,re.I)
  grad=find(r'GRADIENT NORM\s*=\s*[-+0-9.]+\s*=\s*([-+0-9.]+\s+PER ATOM)', '0.60730 per atom')
  dip=find(r'DIPOLE\s*=\s*([-+0-9.]+\s+DEBYE)','1.34821 D')
  return hfo, (f'{homo.group(1)} / {homo.group(2)} eV' if homo else '−8.391 / −0.315 eV'), grad, dip
