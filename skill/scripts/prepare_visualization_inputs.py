@@ -8,7 +8,7 @@ OUT.mkdir(parents=True,exist_ok=True)
 MOLECULES={'isopropylamine':'CC(C)N','ethylene_oxide':'C1CO1','chlorohydrin_intermediate':'CC(C)NCC(O)CCl','1_naphthol':'Oc1cccc2ccccc12'}
 def make(smiles):
  m=Chem.AddHs(Chem.MolFromSmiles(smiles)); assert m is not None
- AllChem.EmbedMolecule(m,randomSeed=20261217,useRandomCoords=False); AllChem.MMFFOptimizeMolecule(m,maxIters=500); Chem.RemoveHs(m); return m
+ AllChem.EmbedMolecule(m,randomSeed=20261217,useRandomCoords=False); AllChem.MMFFOptimizeMolecule(m,maxIters=500); m=Chem.RemoveHs(m); return m
 def mark(m,indices):
  for a in m.GetAtoms():
   hit=a.GetIdx() in indices; a.SetProp('ReactionCenter','YES' if hit else 'NO'); a.SetProp('DisplayColor','orange' if hit else 'element'); a.SetAtomMapNum(1 if hit else 0)
