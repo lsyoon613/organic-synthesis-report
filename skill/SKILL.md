@@ -15,7 +15,7 @@ Use the experiment folder supplied by the user. If no path is supplied, use the 
 
 ## Required report behavior
 
-- Write in Korean, targeting 7–10 rendered pages for the compact course example unless the user requests another limit. Preserve all required evidence while reducing repetition, oversized whitespace, and redundant prose.
+- Write in Korean. Do not impose a fixed page limit; preserve the evidence and the analysis prose needed to interpret every table. Reduce only genuine repetition and oversized whitespace.
 - Use connected prose. End sentences with natural prose endings such as `~한다`, `~하였다`, or `~이다`; do not write section content as noun-ending fragments.
 - Use one accent color throughout the report in addition to black. The default accent is dark blue `#1F4E79`.
 - Include molecular structure images and a reaction figure showing each step as `A + B → C`; do not present the main synthesis route only as a table.
@@ -29,13 +29,13 @@ Use the experiment folder supplied by the user. If no path is supplied, use the 
 - For DRFP, distinguish fingerprint active-bit counts from reference similarity. Use `*_drfp_similarity.json` when present and report the reference-set size, top-1 similarity, and top-k mean similarity.
 - For EPI Suite, read any exported TXT/CSV/JSON/HTML or clearly named result artifact in the experiment folder. Report MP, BP, vapor pressure, water solubility, logKow, or other available properties with units and state the actual input SMILES. If no EPI Suite artifact exists, state that execution was unavailable and do not substitute RDKit, PubChem, or another estimator as EPI Suite output.
 - Keep EPI handling discussion separate from route selection. Only an explicitly uncontrollable process hazard may create a hold flag; ordinary volatility, melting-point, or solubility observations remain explanatory annotations and do not automatically delete a route. The conclusion should recommend the best-supported route first and then explain the relevant material-handling precautions in the same prose paragraph.
-- Apply hard gates before soft scoring. A fatal parsing failure or MOPAC SCF failure is removed or placed on hold; ordinary uncertainty is reported as a warning or soft penalty.
+- Apply hard gates before the final evidence summary. A fatal parsing failure or MOPAC SCF failure is removed or placed on hold; ordinary uncertainty is reported as a warning.
 - Use route-level geometric mean for sequential predicted yields. Present the proposed weighted score as a project-defined ranking rule, never as an official score from any upstream model.
 - If SynthEx was not run, include one sentence explaining the actual reason, such as missing Gemini API credentials or unavailable runtime assets.
 
 ## Required sections
 
-Use the user's requested order: workflow and scoring, target selection, route proposal, reaction standardization, condition prediction and consolidation, EPI Suite assessment, rxn_yields, DRFP, MOPAC, hard gates, and soft scoring/Pareto comparison. Finish with a concise conclusion that identifies one highest-priority route only when the available evidence supports that choice; otherwise label the result as provisional.
+Use the user's requested order: workflow and scoring, target selection, route proposal, reaction standardization, condition prediction and consolidation, EPI Suite assessment, rxn_yields, DRFP, MOPAC, hard gates, and final analysis. Do not include project-defined soft-score or Pareto route ranking when the project has removed that analysis.
 
 ## Reproducibility
 
@@ -98,7 +98,7 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 ## Revision rules for the compact course example
 
 - Rebuild the example by modifying this skill and its report-building script; do not hand-edit the example DOCX as the primary fix. After each skill revision, regenerate and replace the single canonical DOCX without keeping a backup.
-- Keep the report close to the five-page canonical density. Do not add a prose workflow explanation when Figure 1 already communicates the workflow.
+- Do not add a fixed page-count constraint. Keep the workflow prose concise because Figure 1 communicates the sequence, but retain method-specific interpretation paragraphs after tables.
 - Under target selection, explain that propranolol is a familiar antihypertensive and that its simple reactant structures and reaction equations make visual comparison and analysis accessible.
 - Place `figure_2_detailed_reactions.png` inside the AiZynthFinder route subsection, immediately after the route description. Do not place it under target selection and do not regenerate it.
 - The conclusion must be a prose research-significance paragraph followed by a final-analysis summary table; do not repeat the conclusion as a separate long prose block.
@@ -109,4 +109,6 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - The reproducibility table has only tool/model, purpose, input, output, and execution status columns. Put performance and limitations in the relevant method subsections, not in that table.
 - If `experiment/references.txt` exists, read it and place its bibliography on the final page. References may include official documentation and peer-reviewed sources. Do not claim that PM7 alone proves synthetic feasibility: reaction-level interpretation requires reactant, intermediate, product, and preferably transition-state or reaction-path calculations.
 - The final-analysis summary table must contain exactly one concise row for each review item: `합성 경로`, `합성 조건`, `수율`, `DRFP`, `MOPAC`, and `EPI Suite`. Do not omit evidence; compress it into the row rather than adding a repeated conclusion paragraph.
+- The workflow figure and report must not contain `soft score`, `Pareto`, or `최종 추천` route-ranking language.
+- In the final reproducibility/status table, the execution-status cell must contain only one of `실행 성공` or `미실행`; put all performance, interpretation, and limitations in the method prose.
 - Review `experiment/references.txt` as a real bibliography input. Include the EPA EPI Suite official page, primary or official documentation for AiZynthFinder, ASKCOS, Parrot, rxn_yields, DRFP, and MOPAC, and a peer-reviewed or scholarly precedent for PM7/MOPAC reaction-path or synthetic-feasibility analysis when available.

@@ -19,11 +19,19 @@ def sub(d,s):
  x=d.add_paragraph(); x.paragraph_format.left_indent=Inches(.16); x.paragraph_format.space_after=Pt(1); f(x.add_run(s),8.4,True,blue)
 def tbl(d,hs,rows,ws):
  t=d.add_table(rows=1,cols=len(hs)); t.style='Table Grid'; t.alignment=WD_TABLE_ALIGNMENT.CENTER
+ tblPr=t._tbl.tblPr; layout=OxmlElement('w:tblLayout'); layout.set(qn('w:type'),'fixed'); tblPr.append(layout)
  for i,s in enumerate(hs):
-  c=t.rows[0].cells[i]; c.text=s; c.width=Inches(ws[i]); sh=OxmlElement('w:shd'); sh.set(qn('w:fill'),BLUE); c._tc.get_or_add_tcPr().append(sh); f(c.paragraphs[0].runs[0],6.8,True,RGBColor(255,255,255))
+  c=t.rows[0].cells[i]; c.text=s; c.width=Inches(ws[i]); tcPr=c._tc.get_or_add_tcPr(); tcW=OxmlElement('w:tcW'); tcW.set(qn('w:w'),str(int(ws[i]*1440))); tcW.set(qn('w:type'),'dxa'); tcPr.append(tcW); mar=OxmlElement('w:tcMar')
+  for side in ['top','left','bottom','right']:
+   z=OxmlElement('w:'+side); z.set(qn('w:w'),'35'); z.set(qn('w:type'),'dxa'); mar.append(z)
+  tcPr.append(mar); sh=OxmlElement('w:shd'); sh.set(qn('w:fill'),BLUE); tcPr.append(sh); f(c.paragraphs[0].runs[0],6.8,True,RGBColor(255,255,255))
  for row in rows:
   cs=t.add_row().cells
-  for i,s in enumerate(row): cs[i].text=str(s); cs[i].width=Inches(ws[i]); f(cs[i].paragraphs[0].runs[0],6.5,i==0)
+  for i,s in enumerate(row):
+   cs[i].text=str(s); cs[i].width=Inches(ws[i]); tcPr=cs[i]._tc.get_or_add_tcPr(); tcW=OxmlElement('w:tcW'); tcW.set(qn('w:w'),str(int(ws[i]*1440))); tcW.set(qn('w:type'),'dxa'); tcPr.append(tcW); mar=OxmlElement('w:tcMar')
+   for side in ['top','left','bottom','right']:
+    z=OxmlElement('w:'+side); z.set(qn('w:w'),'35'); z.set(qn('w:type'),'dxa'); mar.append(z)
+   tcPr.append(mar); f(cs[i].paragraphs[0].runs[0],6.5,i==0)
  return t
 def main():
  d=Document(); sec=d.sections[0]; sec.top_margin=Inches(.32); sec.bottom_margin=Inches(.32); sec.left_margin=Inches(.45); sec.right_margin=Inches(.45)
@@ -56,7 +64,7 @@ def main():
  h(d,'11. 경성 게이트와 해석'); p(d,'SMILES parsing 실패, no-op 반응, MOPAC SCF 실패는 경성 실패로 보류한다. 현재 산출물은 표준화와 MOPAC 수렴 상태가 확인되어 해당 실패가 없다. 낮은 DRFP similarity와 EPI Suite 휘발성은 경고·취급 annotation으로 남긴다.')
  h(d,'12. 연구 의의와 최종 분석'); p(d,'본 분석은 역합성 경로, 조건 후보, 수율 screening, fingerprint applicability, 물성 취급성, 전자구조 수렴을 서로 다른 의미로 분리해 한 경로를 검토했다는 데 의의가 있다. MOPAC 결과는 최종 생성물 하나의 수치적 구조 지지로는 유용하지만 합성 가능성을 입증하지 않는다. 반응물·중간체·생성물과 반응 중심 전하·결합 길이, 더 나아가 전이상태 또는 반응경로를 함께 계산해야 조건 유리성이나 불가능성을 논의할 수 있다.')
  tbl(d,['검토 항목','최종 분석'],[['합성 경로','2단계 chlorohydrin 형성 후 1-naphthol ether화; 구조적으로 타당하나 provisional'],['합성 조건','ASKCOS·Parrot 모두 단계별 개환·염기성 ether화 역할에서 방향성 일치; raw score 직접 비교 불가'],['수율','1단계 20.38%, 2단계 58.64%, 경로 geometric mean 34.57%; screening 예측'],['DRFP','5,000 reference 기준 top-1/top-5 평균 0.1818/0.1432, 0.2353/0.1781; 낮은 applicability 경고'],['MOPAC','PM7 수렴 구조의 전자구조 보조 근거; 반응 수율·합성 성공을 직접 의미하지 않음'],['EPI Suite','ethylene oxide·isopropylamine 휘발성 및 고체 물질의 용해·분리 조건을 취급 주의로 반영']],[1.25,5.75])
- h(d,'13. 도구·재현성 요약'); tbl(d,['도구/모델','목적','입력','출력','실행 상태'],[['AiZynthFinder','역합성 경로 탐색','표적 SMILES','경로 2건·정책 확률','실행 완료'],['SynthEx','대안 경로·주석','표적/경로','추가 경로','미실행'],['ASKCOS','조건 예측','forward reaction SMILES','top-k 조건·score','실행 완료'],['Parrot','조건 예측','forward reaction SMILES','top-k 조건·score','실행 완료'],['EPI Suite','물성 screening','화합물 SMILES','MP·BP·VP·용해도','실행 완료'],['rxn_yields','수율 screening','forward reaction SMILES','단계별 예측 수율','실행 완료'],['DRFP','fingerprint applicability','반응 SMILES·reference','top-5 similarity·yield','실행 완료'],['MOPAC/PM7','전자구조·기하 최적화','분자 구조·PM7','전자에너지·dipole·gradient','실행 완료']],[1.2,1.5,1.7,1.7,1.1])
+ h(d,'13. 도구·재현성 요약'); tbl(d,['도구/모델','목적','입력','출력','실행 상태'],[['AiZynthFinder','역합성 경로 탐색','표적 SMILES','경로 2건·정책 확률','실행 성공'],['SynthEx','대안 경로·주석','표적/경로','추가 경로','미실행'],['ASKCOS','조건 예측','forward reaction SMILES','top-k 조건·score','실행 성공'],['Parrot','조건 예측','forward reaction SMILES','top-k 조건·score','실행 성공'],['EPI Suite','물성 screening','화합물 SMILES','MP·BP·VP·용해도','실행 성공'],['rxn_yields','수율 screening','forward reaction SMILES','단계별 예측 수율','실행 성공'],['DRFP','fingerprint applicability','반응 SMILES·reference','top-5 similarity·yield','실행 성공'],['MOPAC/PM7','전자구조·기하 최적화','분자 구조·PM7','전자에너지·dipole·gradient','실행 성공']],[1.2,1.5,1.7,1.7,1.1])
  h(d,'14. 참고문헌'); refs=(E/'references.txt').read_text(encoding='utf-8').splitlines()[2:];
  for s in refs:p(d,s)
  d.save(R/'propranolol_synthesis_report.docx')
