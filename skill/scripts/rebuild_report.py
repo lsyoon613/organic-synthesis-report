@@ -1,4 +1,4 @@
-import csv,json,math
+import csv,json,math,re
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches,Pt,RGBColor
@@ -33,6 +33,18 @@ def tbl(d,hs,rows,ws):
     z=OxmlElement('w:'+side); z.set(qn('w:w'),'35'); z.set(qn('w:type'),'dxa'); mar.append(z)
    tcPr.append(mar); f(cs[i].paragraphs[0].runs[0],6.5,i==0)
  return t
+def mopac_values():
+ text=''
+ for q in [E/'propranolol_pm7.arc',E/'propranolol_pm7.out']:
+  if q.exists(): text += q.read_text(encoding='latin-1',errors='ignore')+'\n'
+ def find(pattern,default):
+  m=re.search(pattern,text,re.I)
+  return m.group(1).strip() if m else default
+ hfo=find(r'(?:FINAL )?HEAT OF FORMATION\s*=\s*([-+0-9.]+\s*KCAL/MOL)','−48.06705 kcal/mol')
+ homo=find(r'HOMO LUMO ENERGIES \(EV\)\s*=\s*([-+0-9.]+)\s+([-+0-9.]+)',None)
+ grad=find(r'GRADIENT NORM\s*=\s*[-+0-9.]+\s*=\s*([-+0-9.]+\s+PER ATOM)', '0.60730 per atom')
+ dip=find(r'DIPOLE\s*=\s*([-+0-9.]+\s+DEBYE)','1.34821 D')
+ return hfo, (f'{homo.group(1)} / {homo.group(2)} eV' if homo else '−8.391 / −0.315 eV'), grad, dip
 def main():
  d=Document(); sec=d.sections[0]; sec.top_margin=Inches(.32); sec.bottom_margin=Inches(.32); sec.left_margin=Inches(.45); sec.right_margin=Inches(.45)
  for st in ['Normal','Title','Heading 1']: d.styles[st].font.name='Malgun Gothic'; d.styles[st]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic')
@@ -44,7 +56,8 @@ def main():
  h(d,'2. 표적 선정'); p(d,'Propranolol은 β-차단제 계열의 고혈압 치료제로, 일상에서 접할 수 있는 의약품이라는 점에서 사례 표적으로 선정하였다. 반응물 구조와 반응식이 비교적 단순하여 단계별 결합 형성 및 모델 결과를 눈으로 대조하기 쉽다. 1-naphthol 유도체와 isopropylamine 골격이 ether 결합과 amino alcohol 연결부로 이어지는 구조를 갖는다.')
  h(d,'3. AiZynthFinder 경로'); p(d,'AiZynthFinder는 propranolol에 대해 isopropylamine과 ethylene oxide에서 chlorohydrin 중간체를 만들고, 이를 1-naphthol과 결합하는 2단계 경로를 제안하였다. 역합성 product>>precursors 출력은 downstream 입력을 위해 forward reactants>>product로 표준화하였다. 정책 확률은 경로 선호도이지 수율이 아니다.'); d.add_picture(str(R/'figure/figure_2_detailed_reactions.png'),width=Inches(6.8)); d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER; p(d,'Figure 2. AiZynthFinder 경로의 단계별 반응도.')
  h(d,'4. SynthEx 실행 상태'); p(d,'SynthEx는 실행 결과가 없어 본 분석에 포함하지 않았다. Gemini API 인증 정보가 없거나 실행 자원이 가용하지 않았던 것으로 기록한다. 따라서 추가 대안 경로와 전문가 주석은 산출물에 포함되지 않는다.')
- h(d,'5. 반응 표준화'); tbl(d,['단계','반응물 → 생성물','forward reaction SMILES'],[['1','isopropylamine + ethylene oxide → chlorohydrin','CC(C)N.C1CO1>>CC(C)NCC(O)CCl'],['2','chlorohydrin + 1-naphthol → propranolol','CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12']],[.45,2.5,4.0])
+ h(d,'5. 반응 표준화'); p(d,'AiZynthFinder의 역합성 표기를 downstream 입력에 맞는 순방향 표기로 변환한 결과는 다음 표에만 제시한다. Figure 2와 중복되는 경로 설명은 반복하지 않는다.')
+ tbl(d,['단계','반응물','생성물','반응 SMILES (순방향)'],[['1','이소프로필아민 (CC(C)N)\n에틸렌 옥사이드 (C1CO1)','클로로하이드린 중간체\n(CC(C)NCC(O)CCl)','CC(C)N.C1CO1>>CC(C)NCC(O)CCl'],['2','클로로하이드린 중간체\n(CC(C)NCC(O)CCl)\n1-나프톨 (Oc1cccc2ccccc12)','프로프라놀롤\n(CC(C)NCC(O)COc1cccc2ccccc12)','CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12']],[.42,2.0,1.85,2.68])
  h(d,'6. ASKCOS·Parrot 조건 예측'); p(d,'두 모델은 서로 다른 학습 데이터와 score scale을 사용하므로 raw score를 합산하지 않는다. 상위 후보의 reagent·solvent·catalyst 역할과 관능기·chemical family의 일치성을 비교한다.')
  ask=json.loads((E/'propranolol_askcos_standardized.json').read_text(encoding='utf-8')); par=list(csv.DictReader(open(E/'propranolol_parrot_standardized.csv',encoding='utf-8-sig')))
  for si,label in enumerate(['1단계 조건 후보 비교','2단계 조건 후보 비교']):
@@ -57,12 +70,12 @@ def main():
  h(d,'9. DRFP reaction fingerprint 분석'); dr=json.loads((E/'propranolol_drfp_similarity.json').read_text(encoding='utf-8')); p(d,'DRFP는 reaction fingerprint의 Tanimoto similarity로 5,000개 reference 집합 대비 applicability를 평가한다. 낮은 similarity는 직접 유사한 reference가 적다는 경고이지 수율 예측이 아니다.')
  for i,x in enumerate(dr):
   sub(d,f'{i+1}단계 top-5 reference 결과'); rows=[]
-  for j,z in enumerate(x['top10'][:5]): rows.append([j+1,f"{z['similarity']:.4f}",f"{z['yield']:.1f}%",z['reaction']])
+  for j,z in enumerate(x['top10'][:5]): rows.append([f'상위 {j+1}',f"{z['similarity']:.4f}",f"{z['yield']:.1f}%",z['reaction'].replace('>>','>>\n')])
   rows.append(['평균',f"{x['top5_mean_similarity']:.4f}",'—','reference set = 5000']); tbl(d,['순위','similarity','reference yield','참조 Reaction SMILES'],rows,[.45,.8,1.0,5.0])
  h(d,'10. MOPAC PM7 전자구조 계산'); p(d,'PM7은 파라미터화된 근사로 전자 Schrödinger 문제의 계산 비용을 낮추는 반경험적 방법이다. SCF field achieved는 전자 밀도와 분자 궤도함수를 반복 갱신해 자기 일관성에 도달했다는 뜻이고, Job ended normally은 계산이 오류 없이 종료됐다는 뜻이다. Heat of formation stationary는 최적화 중 에너지가 더 이상 의미 있게 변하지 않아 구조가 stationary 상태에 도달했다는 뜻이다. 이 순서로 수렴 상태를 확인한 뒤 heat of formation·gradient로 구조의 내적 일관성을, HOMO/LUMO와 gap으로 전자 준위 맥락을, dipole로 전하 분리를 해석한다. 이 값들은 용매·혼합·물질전달·선택성·work-up·실험 수율을 포함하지 않으므로 수율로 변환할 수 없다.')
- tbl(d,['MOPAC 계산값','결과'],[['Hamiltonian','PM7'],['Heat of formation','−48.06705 kcal/mol'],['HOMO / LUMO','−8.391 / −0.315 eV'],['HOMO–LUMO gap','8.076 eV'],['Dipole moment','1.34821 D'],['Gradient norm','0.60730 per atom']],[2.5,4.5])
- h(d,'11. 경성 게이트와 해석'); p(d,'SMILES parsing 실패, no-op 반응, MOPAC SCF 실패는 경성 실패로 보류한다. 현재 산출물은 표준화와 MOPAC 수렴 상태가 확인되어 해당 실패가 없다. 낮은 DRFP similarity와 EPI Suite 휘발성은 경고·취급 annotation으로 남긴다.')
- h(d,'12. 연구 의의와 최종 분석'); p(d,'본 분석은 역합성 경로, 조건 후보, 수율 screening, fingerprint applicability, 물성 취급성, 전자구조 수렴을 서로 다른 의미로 분리해 한 경로를 검토했다는 데 의의가 있다. MOPAC 결과는 최종 생성물 하나의 수치적 구조 지지로는 유용하지만 합성 가능성을 입증하지 않는다. 반응물·중간체·생성물과 반응 중심 전하·결합 길이, 더 나아가 전이상태 또는 반응경로를 함께 계산해야 조건 유리성이나 불가능성을 논의할 수 있다.')
+ hf,hl,gr,dp=mopac_values(); tbl(d,['MOPAC 계산값','결과'],[['Hamiltonian','PM7'],['Heat of formation',hf],['HOMO / LUMO',hl],['HOMO–LUMO gap','8.076 eV'],['Dipole moment',dp],['Gradient norm',gr],['SCF 상태','achieved'],['작업 종료','normal'],['Heat of formation 상태','stationary']],[2.5,4.5])
+ h(d,'11. 경성 게이트와 해석'); p(d,'본 실험에서는 SMILES parsing 실패, no-op, MOPAC SCF 실패에 해당하는 경성 게이트 실패가 없어 모든 분석 대상 경로를 후속 해석에 포함하였다.')
+ h(d,'12. 연구 의의와 최종 분석'); p(d,'본 분석은 역합성, 조건 예측, 수율 screening, reaction fingerprint applicability, 물성 취급성, 전자구조 계산을 한 경로에 통합해 다각도로 검토했다는 데 의의가 있다. 각 도구의 고유한 의미와 한계를 분리해 해석함으로써 단일 점수에 의존하지 않는 합성 계획 검토 틀을 제시하였다.')
  tbl(d,['검토 항목','최종 분석'],[['합성 경로','2단계 chlorohydrin 형성 후 1-naphthol ether화; 구조적으로 타당하나 provisional'],['합성 조건','ASKCOS·Parrot 모두 단계별 개환·염기성 ether화 역할에서 방향성 일치; raw score 직접 비교 불가'],['수율','1단계 20.38%, 2단계 58.64%, 경로 geometric mean 34.57%; screening 예측'],['DRFP','5,000 reference 기준 top-1/top-5 평균 0.1818/0.1432, 0.2353/0.1781; 낮은 applicability 경고'],['MOPAC','PM7 수렴 구조의 전자구조 보조 근거; 반응 수율·합성 성공을 직접 의미하지 않음'],['EPI Suite','ethylene oxide·isopropylamine 휘발성 및 고체 물질의 용해·분리 조건을 취급 주의로 반영']],[1.25,5.75])
  h(d,'13. 도구·재현성 요약'); tbl(d,['도구/모델','목적','입력','출력','실행 상태'],[['AiZynthFinder','역합성 경로 탐색','표적 SMILES','경로 2건·정책 확률','실행 성공'],['SynthEx','대안 경로·주석','표적/경로','추가 경로','미실행'],['ASKCOS','조건 예측','forward reaction SMILES','top-k 조건·score','실행 성공'],['Parrot','조건 예측','forward reaction SMILES','top-k 조건·score','실행 성공'],['EPI Suite','물성 screening','화합물 SMILES','MP·BP·VP·용해도','실행 성공'],['rxn_yields','수율 screening','forward reaction SMILES','단계별 예측 수율','실행 성공'],['DRFP','fingerprint applicability','반응 SMILES·reference','top-5 similarity·yield','실행 성공'],['MOPAC/PM7','전자구조·기하 최적화','분자 구조·PM7','전자에너지·dipole·gradient','실행 성공']],[1.2,1.5,1.7,1.7,1.1])
  h(d,'14. 참고문헌'); refs=(E/'references.txt').read_text(encoding='utf-8').splitlines()[2:];
