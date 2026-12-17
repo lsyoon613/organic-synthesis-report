@@ -12,11 +12,11 @@ def f(r,n=8.4,b=False,c=None):
  r.font.name='Malgun Gothic'; r._element.get_or_add_rPr().rFonts.set(qn('w:eastAsia'),'Malgun Gothic'); r.font.size=Pt(n); r.bold=b
  if c:r.font.color.rgb=c
 def p(d,s,b=False):
- x=d.add_paragraph(); x.paragraph_format.space_after=Pt(1.5); f(x.add_run(s),8.4,b); return x
+ x=d.add_paragraph(); x.paragraph_format.space_after=Pt(1.5); f(x.add_run(s),11,b); return x
 def h(d,s):
- x=d.add_heading(s,1); x.paragraph_format.space_before=Pt(3); x.paragraph_format.space_after=Pt(1); f(x.runs[0],10.5,True,blue)
+ x=d.add_heading(s,1); x.paragraph_format.space_before=Pt(3); x.paragraph_format.space_after=Pt(1); f(x.runs[0],13,True,blue)
 def sub(d,s):
- x=d.add_paragraph(); x.paragraph_format.left_indent=Inches(.16); x.paragraph_format.space_after=Pt(1); f(x.add_run(s),8.4,True,blue)
+ x=d.add_paragraph(); x.paragraph_format.left_indent=Inches(.16); x.paragraph_format.space_after=Pt(1); f(x.add_run(s),11,True,blue)
 def tbl(d,hs,rows,ws):
  t=d.add_table(rows=1,cols=len(hs)); t.style='Table Grid'; t.alignment=WD_TABLE_ALIGNMENT.CENTER
  tblPr=t._tbl.tblPr; layout=OxmlElement('w:tblLayout'); layout.set(qn('w:type'),'fixed'); tblPr.append(layout)
@@ -48,7 +48,7 @@ def mopac_values():
 def main():
  d=Document(); sec=d.sections[0]; sec.top_margin=Inches(.32); sec.bottom_margin=Inches(.32); sec.left_margin=Inches(.45); sec.right_margin=Inches(.45)
  for st in ['Normal','Title','Heading 1']: d.styles[st].font.name='Malgun Gothic'; d.styles[st]._element.rPr.rFonts.set(qn('w:eastAsia'),'Malgun Gothic')
- d.styles['Normal'].font.size=Pt(8.4)
+ d.styles['Normal'].font.size=Pt(11)
  x=d.add_heading('유기합성 경로 설계 및 분석 보고서',0); x.alignment=WD_ALIGN_PARAGRAPH.CENTER; f(x.runs[0],15,True,blue)
  p(d,'AiZynthFinder, ASKCOS, Parrot, EPI Suite, rxn_yields, DRFP, MOPAC/PM7을 사용한 propranolol 분석 사례이다. Repository: https://github.com/lsyoon613/organic-synthesis-report')
  h(d,'1. 워크플로우 및 스코어링'); d.add_picture(str(R/'figure/figure_1_workflow.png'),width=Inches(6.8)); d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER; p(d,'Figure 1. 유기합성 경로 설계·분석 workflow.')
@@ -74,6 +74,11 @@ def main():
   rows.append(['평균',f"{x['top5_mean_similarity']:.4f}",'—','reference set = 5000']); tbl(d,['순위','similarity','reference yield','참조 Reaction SMILES'],rows,[.45,.8,1.0,5.0])
  h(d,'10. MOPAC PM7 전자구조 계산'); p(d,'PM7은 파라미터화된 근사로 전자 Schrödinger 문제의 계산 비용을 낮추는 반경험적 방법이다. SCF field achieved는 전자 밀도와 분자 궤도함수를 반복 갱신해 자기 일관성에 도달했다는 뜻이고, Job ended normally은 계산이 오류 없이 종료됐다는 뜻이다. Heat of formation stationary는 최적화 중 에너지가 더 이상 의미 있게 변하지 않아 구조가 stationary 상태에 도달했다는 뜻이다. 이 순서로 수렴 상태를 확인한 뒤 heat of formation·gradient로 구조의 내적 일관성을, HOMO/LUMO와 gap으로 전자 준위 맥락을, dipole로 전하 분리를 해석한다. 이 값들은 용매·혼합·물질전달·선택성·work-up·실험 수율을 포함하지 않으므로 수율로 변환할 수 없다.')
  hf,hl,gr,dp=mopac_values(); tbl(d,['MOPAC 계산값','결과'],[['Hamiltonian','PM7'],['Heat of formation',hf],['HOMO / LUMO',hl],['HOMO–LUMO gap','8.076 eV'],['Dipole moment',dp],['Gradient norm',gr]],[2.5,4.5])
+ add=json.loads((E/'mopac_additional'/'mopac_additional_summary.json').read_text(encoding='utf-8'))
+ rows=[]
+ for name,v in add.items(): rows.append([name.replace('step1_','1단계 ').replace('step2_','2단계 '),f"{v['heat_of_formation_kcal_mol']:.5f}",f"{v['homo_ev']:.3f} / {v['lumo_ev']:.3f}",f"{v['gap_ev']:.3f}",f"{v['dipole_debye']:.3f}",f"{v['gradient_per_atom']:.5f}", 'achieved; normal' if v['scf_field_achieved'] and v['job_ended_normally'] else '확인 필요'])
+ sub(d,'단계별 반응물·중간체·생성물 비교'); tbl(d,['구조','Heat of formation\nkcal/mol','HOMO / LUMO\neV','gap\neV','dipole\nD','gradient\nper atom','상태'],rows,[1.75,1.0,1.1,.65,.65,.85,1.0])
+ p(d,'1단계에서 isopropylamine의 N 전하는 −0.631로 전자 풍부한 친핵체 성격을 보이고, ethylene oxide의 두 ring carbon은 약 −0.157로 나타났다. 이 조합은 N이 epoxide carbon에 전자쌍을 제공하는 개환 경향과 정성적으로 양립하지만, 전하값만으로 개환 속도나 수율을 결정할 수는 없다. 2단계에서는 1-naphthol의 O 전하가 −0.394로 phenoxide 형성 시 친핵성 중심이 될 수 있고, chlorohydrin의 C–Cl carbon은 −0.268로 계산되어 전자 부족성이 강한 양전하로 나타난 것은 아니므로, 염기·용매·입체 접근성이 함께 중요하다. 따라서 전자구조 결과는 두 단계의 반응 중심을 설명하는 보조 근거이며, 전이상태나 반응경로 계산 없이 합성 가능성을 확정하지 않는다.')
  h(d,'11. 경성 게이트와 해석'); p(d,'본 실험에서는 SMILES parsing 실패, no-op, MOPAC SCF 실패에 해당하는 경성 게이트 실패가 없어 모든 분석 대상 경로를 후속 해석에 포함하였다.')
  h(d,'12. 연구 의의와 최종 분석'); p(d,'본 분석은 역합성, 조건 예측, 수율 screening, reaction fingerprint applicability, 물성 취급성, 전자구조 계산을 한 경로에 통합해 다각도로 검토했다는 데 의의가 있다. 각 도구의 고유한 의미와 한계를 분리해 해석함으로써 단일 점수에 의존하지 않는 합성 계획 검토 틀을 제시하였다.')
  tbl(d,['검토 항목','최종 분석'],[['합성 경로','2단계 chlorohydrin 형성 후 1-naphthol ether화; 구조적으로 타당하나 provisional'],['합성 조건','ASKCOS·Parrot 모두 단계별 개환·염기성 ether화 역할에서 방향성 일치; raw score 직접 비교 불가'],['수율','1단계 20.38%, 2단계 58.64%, 경로 geometric mean 34.57%; screening 예측'],['DRFP','5,000 reference 기준 top-1/top-5 평균 0.1818/0.1432, 0.2353/0.1781; 낮은 applicability 경고'],['MOPAC','PM7 수렴 구조의 전자구조 보조 근거; 반응 수율·합성 성공을 직접 의미하지 않음'],['EPI Suite','ethylene oxide·isopropylamine 휘발성 및 고체 물질의 용해·분리 조건을 취급 주의로 반영']],[1.25,5.75])
