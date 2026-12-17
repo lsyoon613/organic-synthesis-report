@@ -100,7 +100,7 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - Rebuild the example by modifying this skill and its report-building script; do not hand-edit the example DOCX as the primary fix. After each skill revision, regenerate and replace the single canonical DOCX without keeping a backup.
 - Do not add a fixed page-count constraint. Keep the workflow prose concise because Figure 1 communicates the sequence, but retain method-specific interpretation paragraphs after tables.
 - Under target selection, explain that propranolol is a familiar antihypertensive and that its simple reactant structures and reaction equations make visual comparison and analysis accessible.
-- Place `figure_2_detailed_reactions.png` inside the AiZynthFinder route subsection, immediately after the route description. Do not place it under target selection and do not regenerate it.
+- Place `figure_2_detailed_reactions.png` inside the reaction-standardization subsection, immediately after the standardization explanation. Do not place it under target selection or the raw AiZynthFinder route subsection and do not regenerate it.
 - The conclusion must be a prose research-significance paragraph followed by a final-analysis summary table; do not repeat the conclusion as a separate long prose block.
 - Remove file names, local paths, artifact paths, report dates, and experiment-folder paths from the published DOCX. Repository identity and repository URL may remain. Do not infer inventory, supplier, or ZINC information.
 - Use the word `fingerprint`, not `분자지문`. For DRFP, print all five reference reaction SMILES in full (wrapping is allowed, truncation with an ellipsis is forbidden), along with reference-set size, individual similarity, and reference yield.
