@@ -21,10 +21,10 @@ def combined(name,items,translations,centers):
   for i in range(m.GetNumAtoms()):
    q=c.GetAtomPosition(i); conf.SetAtomPosition(offsets[j]+i,Point3D(q.x+t[0],q.y+t[1],q.z+t[2]))
  combo.RemoveAllConformers(); combo.AddConformer(conf); mark(combo,[offsets[0]+centers[0],offsets[1]+centers[1]]); write(name,combo)
-centers={'isopropylamine':3,'ethylene_oxide':0,'chlorohydrin_intermediate':5,'1_naphthol':0}
+centers={'isopropylamine':3,'ethylene_oxide':0,'chlorohydrin_intermediate':7,'1_naphthol':0}
 for n,s in MOLECULES.items():
  m=make(s); mark(m,[centers[n]]); write(n,m)
 combined('step1_reactants_space_filling',[make(MOLECULES['isopropylamine']),make(MOLECULES['ethylene_oxide'])],[(0,0,0),(3.0,0,0)],[3,0])
-combined('step2_reactants_space_filling',[make(MOLECULES['chlorohydrin_intermediate']),make(MOLECULES['1_naphthol'])],[(0,0,0),(5.8,0,0)],[5,0])
+combined('step2_reactants_space_filling',[make(MOLECULES['chlorohydrin_intermediate']),make(MOLECULES['1_naphthol'])],[(0,0,0),(5.8,0,0)],[7,0])
 (OUT/'README.txt').write_text('Discovery Studio input set\n\nOpen the *_space_filling.sdf files for fixed reactant poses. Use Space Filling/CPK display, element coloring, and select atoms with atom-map number 1 for orange or red. Step 1 center: isopropylamine N and ethylene oxide ring carbon. Step 2 center: chlorohydrin C bearing Cl and 1-naphthol O. These are qualitative starting orientations, not optimized transition states or proof of reaction feasibility.\n',encoding='utf-8')
 print(OUT)
