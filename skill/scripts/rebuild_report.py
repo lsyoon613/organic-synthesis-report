@@ -56,7 +56,10 @@ def main():
  h(d,'2. 표적 선정'); p(d,'Propranolol은 β-차단제 계열의 고혈압 치료제로, 일상에서 접할 수 있는 의약품이라는 점에서 사례 표적으로 선정하였다. 반응물 구조와 반응식이 비교적 단순하여 단계별 결합 형성 및 모델 결과를 눈으로 대조하기 쉽다. 1-naphthol 유도체와 isopropylamine 골격이 ether 결합과 amino alcohol 연결부로 이어지는 구조를 갖는다.')
  h(d,'3. AiZynthFinder 경로'); p(d,'AiZynthFinder는 propranolol에 대해 isopropylamine과 ethylene oxide에서 chlorohydrin 중간체를 만들고, 이를 1-naphthol과 결합하는 2단계 경로를 제안하였다. 정책 확률은 경로 선호도이지 수율이 아니다.')
  h(d,'4. SynthEx 실행 상태'); p(d,'SynthEx는 실행 결과가 없어 본 분석에 포함하지 않았다. Gemini API 인증 정보가 없거나 실행 자원이 가용하지 않았던 것으로 기록한다. 따라서 추가 대안 경로와 전문가 주석은 산출물에 포함되지 않는다.')
- h(d,'5. 반응 표준화'); p(d,'AiZynthFinder의 역합성 표기(product>>precursors)를 downstream 입력에 맞는 순방향 표기(reactants>>product)로 변환하였다. Figure 2는 이 표준화가 완료된 두 단계의 순방향 반응을 보여준다.'); d.add_picture(str(R/'figure/figure_2_detailed_reactions.png'),width=Inches(6.8)); d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER; p(d,'Figure 2. 표준화된 순방향 반응의 단계별 반응도.'); p(d,'원자 보존 검토에서 1단계 생성물에 포함된 Cl이 반응물과 기록된 입력 시약에 존재하지 않는다. 현재 표준화식은 원자수지에 맞지 않으므로 해당 경로는 원자료 또는 표준화 입력 수정 전까지 보류한다.')
+ h(d,'5. 반응 표준화'); p(d,'AiZynthFinder의 역합성 표기(product>>precursors)를 downstream 입력에 맞는 순방향 표기(reactants>>product)로 변환하였다. Figure 2는 이 표준화가 완료된 두 단계의 순방향 반응을 보여준다.'); d.add_picture(str(R/'figure/figure_2_detailed_reactions.png'),width=Inches(6.8)); d.paragraphs[-1].alignment=WD_ALIGN_PARAGRAPH.CENTER; p(d,'Figure 2. 표준화된 순방향 반응의 단계별 반응도.')
+ std=json.loads((E/'propranolol_standardized_reactions.json').read_text(encoding='utf-8'))
+ tbl(d,['단계','반응물','생성물','표준화 반응 SMILES'],[[x['step'],x['precursors'],x['product'],x['reaction_smiles']] for x in std],[.45,1.8,1.8,3.05])
+ p(d,'원자 보존 검토에서 1단계 생성물에 포함된 Cl이 반응물과 기록된 입력 시약에 존재하지 않는다. 현재 표준화식은 원자수지에 맞지 않으므로 Cl 공급원을 임의로 추가하거나 반응식을 추정해 수정하지 않고, 원자료 또는 표준화 입력 오류로 명시한다. 이 1단계 원자수지 hard gate 실패 때문에 2단계도 잘못된 chlorohydrin 중간체를 사용한 경로로 함께 보류한다.')
  h(d,'6. ASKCOS·Parrot 조건 예측'); p(d,'두 모델은 서로 다른 학습 데이터와 score scale을 사용하므로 raw score를 합산하지 않는다. 상위 후보의 reagent·solvent·catalyst 역할과 관능기·chemical family의 일치성을 비교한다.')
  ask=json.loads((E/'propranolol_askcos_standardized.json').read_text(encoding='utf-8')); par=list(csv.DictReader(open(E/'propranolol_parrot_standardized.csv',encoding='utf-8-sig')))
  for si,label in enumerate(['1단계 조건 후보 비교','2단계 조건 후보 비교']):
@@ -76,9 +79,9 @@ def main():
  add=json.loads((E/'mopac_additional'/'mopac_additional_summary.json').read_text(encoding='utf-8'))
  rows=[]
  for name,v in add.items(): rows.append([name.replace('step1_','1단계 ').replace('step2_','2단계 '),f"{v['heat_of_formation_kcal_mol']:.5f}",f"{v['homo_ev']:.3f} / {v['lumo_ev']:.3f}",f"{v['gap_ev']:.3f}",f"{v['dipole_debye']:.3f}",f"{v['gradient_per_atom']:.5f}", 'achieved; normal' if v['scf_field_achieved'] and v['job_ended_normally'] else '확인 필요'])
- sub(d,'1단계 반응물·생성물 비교'); tbl(d,['구조','Heat of formation\nkcal/mol','HOMO / LUMO\neV','gap\neV','dipole\nD','gradient\nper atom'],[[r[0],r[1],r[2],r[3],r[4],r[5]] for r in rows if '1단계' in r[0]],[1.9,1.0,1.1,.65,.65,.85])
+ sub(d,'1단계 반응물·생성물 비교'); tbl(d,['구조','Heat of formation\nkcal/mol','HOMO / LUMO\neV','gap\neV','dipole\nD','gradient\nper atom','계산 상태'],[[r[0],r[1],r[2],r[3],r[4],r[5],r[6]] for r in rows if '1단계' in r[0]],[1.55, .9, 1.0, .55, .55, .8, 1.75])
  p(d,'1단계에서 isopropylamine의 N 전하는 −0.6310이고 HOMO는 −8.769 eV로 ethylene oxide보다 높아 전자 제공 성향이 상대적으로 크다. Ethylene oxide의 LUMO는 2.284 eV로 isopropylamine의 3.702 eV보다 낮아 전자 수용 중심으로 해석할 수 있다. N은 전자 풍부한 친핵체로서 전자쌍을 제공해 epoxide 고리의 탄소를 공격하고 개환을 유도하는 반응 그림과 정성적으로 일치한다. 다만 epoxide 두 탄소의 전하는 약 −0.157로 강한 양전하 중심은 아니므로, ring strain·C–O 결합 극성·접근 방향·용매와 산염기 환경을 함께 고려한다.')
- sub(d,'2단계 반응물·생성물 비교'); tbl(d,['구조','Heat of formation\nkcal/mol','HOMO / LUMO\neV','gap\neV','dipole\nD','gradient\nper atom'],[[r[0],r[1],r[2],r[3],r[4],r[5]] for r in rows if '2단계' in r[0]],[1.9,1.0,1.1,.65,.65,.85])
+ sub(d,'2단계 반응물·생성물 비교'); tbl(d,['구조','Heat of formation\nkcal/mol','HOMO / LUMO\neV','gap\neV','dipole\nD','gradient\nper atom','계산 상태'],[[r[0],r[1],r[2],r[3],r[4],r[5],r[6]] for r in rows if '2단계' in r[0]],[1.55, .9, 1.0, .55, .55, .8, 1.75])
  p(d,'2단계에서 1-naphthol의 phenolic O 전하는 −0.3937로, 염기 조건에서 phenoxide가 형성되면 전자쌍을 제공하는 친핵성 중심이 될 수 있다. Chlorohydrin의 C–Cl carbon 전하는 −0.2683으로 강한 양전하 electrophile은 아니므로, phenoxide 형성·C–Cl 결합 분극·용매·입체 접근성이 함께 반응성을 좌우할 수 있다. Propranolol은 HOMO–LUMO gap 8.175 eV와 gradient 0.30808 per atom으로 최적화된 생성물 구조의 계산값을 제공한다.')
  h(d,'11. 경성 게이트와 해석'); p(d,'1단계 생성물에만 나타나는 Cl로 인해 원자수지 hard gate가 실패하였다. SMILES parsing, no-op, MOPAC SCF 상태는 별도 실패가 없지만, 현재 경로는 원자료 또는 표준화 입력 수정 전까지 보류한다.')
  h(d,'12. 연구 의의와 최종 분석'); p(d,'본 분석은 역합성, 조건 예측, 수율 screening, reaction fingerprint applicability, 물성 취급성, 전자구조 계산을 한 경로에 통합해 다각도로 검토했다는 데 의의가 있다. 각 도구의 고유한 의미와 한계를 분리해 해석함으로써 단일 점수에 의존하지 않는 합성 계획 검토 틀을 제시하였다.')
