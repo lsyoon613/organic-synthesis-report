@@ -1,0 +1,18 @@
+[
+  {
+    "step": 1,
+    "precursors": "ClCC1CO1.Oc1cccc2ccccc12",
+    "product": "C1OC1COc1cccc2ccccc12",
+    "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>C1OC1COc1cccc2ccccc12",
+    "interpretation": "epichlorohydrin과 1-naphthol의 glycidyl aryl ether 형성",
+    "inventory": "epichlorohydrin: Sigma-Aldrich catalog 45340; 1-naphthol: ZINC"
+  },
+  {
+    "step": 2,
+    "precursors": "CC(C)N.C1OC1COc1cccc2ccccc12",
+    "product": "CC(C)NCC(O)COc1cccc2ccccc12",
+    "reaction_smiles": "CC(C)N.C1OC1COc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+    "interpretation": "isopropylamine의 말단 epoxide 개환",
+    "inventory": "isopropylamine: ZINC; glycidyl ether: in situ intermediate"
+  }
+]
