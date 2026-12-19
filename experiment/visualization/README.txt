@@ -1,3 +1,3 @@
-Discovery Studio input set
+Discovery Studio input set for the regenerated supplier-stock route
 
-Open the *_space_filling.sdf files for fixed reactant poses. Use Space Filling/CPK display, element coloring, and select atoms with atom-map number 1 for orange or red. Step 1 center: isopropylamine N and ethylene oxide ring carbon. Step 2 center: chlorohydrin C bearing Cl and 1-naphthol O. These are qualitative starting orientations, not optimized transition states or proof of reaction feasibility.
+Step 1: epichlorohydrin + 1-naphthol -> 1-naphthyl glycidyl ether. Step 2: isopropylamine + 1-naphthyl glycidyl ether -> propranolol. Open the *_pose.sdf files one by one for fixed qualitative orientations, or open *_space_filling.sdf for both reactants together. Use Space Filling/CPK display, element coloring, and reaction-center atom-map number 1. These are qualitative accessibility illustrations, not transition states or proof of feasibility.

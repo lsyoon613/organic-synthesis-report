@@ -1,212 +1,264 @@
 {
-  "step1_chlorohydrin_intermediate": {
-    "heat_of_formation_kcal_mol": -64.04988,
-    "homo_ev": -8.621,
-    "lumo_ev": 0.598,
-    "gap_ev": 9.219,
-    "dipole_debye": 2.279,
-    "gradient_per_atom": 0.48718,
+  "step1_1_naphthol": {
+    "heat_of_formation_kcal_mol": 3.1015,
+    "homo_ev": -8.459,
+    "lumo_ev": -0.449,
+    "gap_ev": 8.01,
+    "dipole_debye": 1.145,
+    "gradient_per_atom": 0.34534,
     "scf_field_achieved": true,
     "job_ended_normally": true,
     "heat_of_formation_stationary": false,
     "net_atomic_charges": {
       "1": {
-        "element": "C",
-        "charge": -0.457059
+        "element": "O",
+        "charge": -0.393665
       },
       "2": {
         "element": "C",
-        "charge": 0.106976
+        "charge": 0.266109
       },
       "3": {
         "element": "C",
-        "charge": -0.44612
+        "charge": -0.243669
       },
       "4": {
-        "element": "N",
-        "charge": -0.529765
+        "element": "C",
+        "charge": -0.063942
       },
       "5": {
         "element": "C",
-        "charge": -0.157811
+        "charge": -0.216697
       },
       "6": {
         "element": "C",
-        "charge": 0.106295
+        "charge": 0.072401
       },
       "7": {
-        "element": "O",
-        "charge": -0.466775
+        "element": "C",
+        "charge": -0.148805
       },
       "8": {
         "element": "C",
-        "charge": -0.268334
+        "charge": -0.119381
       },
       "9": {
-        "element": "Cl",
-        "charge": -0.087588
+        "element": "C",
+        "charge": -0.13902
       },
       "10": {
-        "element": "H",
-        "charge": 0.131855
+        "element": "C",
+        "charge": -0.127502
       },
       "11": {
-        "element": "H",
-        "charge": 0.16466
+        "element": "C",
+        "charge": -0.116606
       },
       "12": {
         "element": "H",
-        "charge": 0.140125
+        "charge": 0.269275
       },
       "13": {
         "element": "H",
-        "charge": 0.087416
+        "charge": 0.166079
       },
       "14": {
         "element": "H",
-        "charge": 0.170301
+        "charge": 0.133624
       },
       "15": {
         "element": "H",
-        "charge": 0.132722
+        "charge": 0.140936
       },
       "16": {
         "element": "H",
-        "charge": 0.132207
+        "charge": 0.137461
       },
       "17": {
         "element": "H",
-        "charge": 0.262733
+        "charge": 0.134657
       },
       "18": {
         "element": "H",
-        "charge": 0.167978
+        "charge": 0.136596
       },
       "19": {
         "element": "H",
-        "charge": 0.093494
-      },
-      "20": {
-        "element": "H",
-        "charge": 0.169927
-      },
-      "21": {
-        "element": "H",
-        "charge": 0.259524
-      },
-      "22": {
-        "element": "H",
-        "charge": 0.156243
-      },
-      "23": {
-        "element": "H",
-        "charge": 0.130995
+        "charge": 0.112148
       }
     }
   },
-  "step1_ethylene_oxide": {
-    "heat_of_formation_kcal_mol": -7.63864,
-    "homo_ev": -10.132,
-    "lumo_ev": 2.284,
-    "gap_ev": 12.416,
-    "dipole_debye": 1.365,
-    "gradient_per_atom": 0.03611,
+  "step1_epichlorohydrin": {
+    "heat_of_formation_kcal_mol": -20.56828,
+    "homo_ev": -10.552,
+    "lumo_ev": 0.496,
+    "gap_ev": 11.048,
+    "dipole_debye": 0.396,
+    "gradient_per_atom": 0.06635,
     "scf_field_achieved": true,
     "job_ended_normally": true,
-    "heat_of_formation_stationary": false,
+    "heat_of_formation_stationary": true,
     "net_atomic_charges": {
       "1": {
-        "element": "C",
-        "charge": -0.157199
+        "element": "Cl",
+        "charge": -0.094568
       },
       "2": {
         "element": "C",
-        "charge": -0.156946
+        "charge": -0.220369
       },
       "3": {
+        "element": "C",
+        "charge": -0.027381
+      },
+      "4": {
+        "element": "C",
+        "charge": -0.142661
+      },
+      "5": {
         "element": "O",
-        "charge": -0.226584
-      },
-      "4": {
-        "element": "H",
-        "charge": 0.135223
-      },
-      "5": {
-        "element": "H",
-        "charge": 0.135145
+        "charge": -0.244775
       },
       "6": {
         "element": "H",
-        "charge": 0.135002
+        "charge": 0.142504
       },
       "7": {
         "element": "H",
-        "charge": 0.135358
-      }
-    }
-  },
-  "step1_isopropylamine": {
-    "heat_of_formation_kcal_mol": -10.4565,
-    "homo_ev": -8.769,
-    "lumo_ev": 3.702,
-    "gap_ev": 12.471,
-    "dipole_debye": 1.347,
-    "gradient_per_atom": 0.19081,
-    "scf_field_achieved": true,
-    "job_ended_normally": true,
-    "heat_of_formation_stationary": false,
-    "net_atomic_charges": {
-      "1": {
-        "element": "C",
-        "charge": -0.506221
-      },
-      "2": {
-        "element": "C",
-        "charge": 0.129387
-      },
-      "3": {
-        "element": "C",
-        "charge": -0.448878
-      },
-      "4": {
-        "element": "N",
-        "charge": -0.631006
-      },
-      "5": {
-        "element": "H",
-        "charge": 0.146594
-      },
-      "6": {
-        "element": "H",
-        "charge": 0.136271
-      },
-      "7": {
-        "element": "H",
-        "charge": 0.141329
+        "charge": 0.157266
       },
       "8": {
         "element": "H",
-        "charge": 0.127987
+        "charge": 0.144945
       },
       "9": {
         "element": "H",
-        "charge": 0.134679
+        "charge": 0.14662
       },
       "10": {
         "element": "H",
-        "charge": 0.134568
+        "charge": 0.138419
+      }
+    }
+  },
+  "step1_glycidyl_ether": {
+    "heat_of_formation_kcal_mol": 0.93605,
+    "homo_ev": -8.35,
+    "lumo_ev": -0.185,
+    "gap_ev": 8.165,
+    "dipole_debye": 1.19,
+    "gradient_per_atom": 0.0652,
+    "scf_field_achieved": true,
+    "job_ended_normally": true,
+    "heat_of_formation_stationary": true,
+    "net_atomic_charges": {
+      "1": {
+        "element": "C",
+        "charge": -0.174104
+      },
+      "2": {
+        "element": "O",
+        "charge": -0.249078
+      },
+      "3": {
+        "element": "C",
+        "charge": -0.008522
+      },
+      "4": {
+        "element": "C",
+        "charge": -0.057658
+      },
+      "5": {
+        "element": "O",
+        "charge": -0.316651
+      },
+      "6": {
+        "element": "C",
+        "charge": 0.264143
+      },
+      "7": {
+        "element": "C",
+        "charge": -0.31763
+      },
+      "8": {
+        "element": "C",
+        "charge": -0.053839
+      },
+      "9": {
+        "element": "C",
+        "charge": -0.214247
+      },
+      "10": {
+        "element": "C",
+        "charge": 0.069594
       },
       "11": {
-        "element": "H",
-        "charge": 0.165131
+        "element": "C",
+        "charge": -0.168794
       },
       "12": {
-        "element": "H",
-        "charge": 0.235514
+        "element": "C",
+        "charge": -0.103848
       },
       "13": {
+        "element": "C",
+        "charge": -0.169934
+      },
+      "14": {
+        "element": "C",
+        "charge": -0.08602
+      },
+      "15": {
+        "element": "C",
+        "charge": -0.078156
+      },
+      "16": {
         "element": "H",
-        "charge": 0.234645
+        "charge": 0.138763
+      },
+      "17": {
+        "element": "H",
+        "charge": 0.134123
+      },
+      "18": {
+        "element": "H",
+        "charge": 0.16112
+      },
+      "19": {
+        "element": "H",
+        "charge": 0.120149
+      },
+      "20": {
+        "element": "H",
+        "charge": 0.139673
+      },
+      "21": {
+        "element": "H",
+        "charge": 0.143796
+      },
+      "22": {
+        "element": "H",
+        "charge": 0.130773
+      },
+      "23": {
+        "element": "H",
+        "charge": 0.141076
+      },
+      "24": {
+        "element": "H",
+        "charge": 0.137517
+      },
+      "25": {
+        "element": "H",
+        "charge": 0.131563
+      },
+      "26": {
+        "element": "H",
+        "charge": 0.136809
+      },
+      "27": {
+        "element": "H",
+        "charge": 0.149382
       }
     }
   },
@@ -299,108 +351,189 @@
       }
     }
   },
-  "step2_chlorohydrin_intermediate": {
-    "heat_of_formation_kcal_mol": -64.04988,
-    "homo_ev": -8.621,
-    "lumo_ev": 0.598,
-    "gap_ev": 9.219,
-    "dipole_debye": 2.279,
-    "gradient_per_atom": 0.48718,
+  "step2_glycidyl_ether": {
+    "heat_of_formation_kcal_mol": 0.93605,
+    "homo_ev": -8.35,
+    "lumo_ev": -0.185,
+    "gap_ev": 8.165,
+    "dipole_debye": 1.19,
+    "gradient_per_atom": 0.0652,
+    "scf_field_achieved": true,
+    "job_ended_normally": true,
+    "heat_of_formation_stationary": true,
+    "net_atomic_charges": {
+      "1": {
+        "element": "C",
+        "charge": -0.174104
+      },
+      "2": {
+        "element": "O",
+        "charge": -0.249078
+      },
+      "3": {
+        "element": "C",
+        "charge": -0.008522
+      },
+      "4": {
+        "element": "C",
+        "charge": -0.057658
+      },
+      "5": {
+        "element": "O",
+        "charge": -0.316651
+      },
+      "6": {
+        "element": "C",
+        "charge": 0.264143
+      },
+      "7": {
+        "element": "C",
+        "charge": -0.31763
+      },
+      "8": {
+        "element": "C",
+        "charge": -0.053839
+      },
+      "9": {
+        "element": "C",
+        "charge": -0.214247
+      },
+      "10": {
+        "element": "C",
+        "charge": 0.069594
+      },
+      "11": {
+        "element": "C",
+        "charge": -0.168794
+      },
+      "12": {
+        "element": "C",
+        "charge": -0.103848
+      },
+      "13": {
+        "element": "C",
+        "charge": -0.169934
+      },
+      "14": {
+        "element": "C",
+        "charge": -0.08602
+      },
+      "15": {
+        "element": "C",
+        "charge": -0.078156
+      },
+      "16": {
+        "element": "H",
+        "charge": 0.138763
+      },
+      "17": {
+        "element": "H",
+        "charge": 0.134123
+      },
+      "18": {
+        "element": "H",
+        "charge": 0.16112
+      },
+      "19": {
+        "element": "H",
+        "charge": 0.120149
+      },
+      "20": {
+        "element": "H",
+        "charge": 0.139673
+      },
+      "21": {
+        "element": "H",
+        "charge": 0.143796
+      },
+      "22": {
+        "element": "H",
+        "charge": 0.130773
+      },
+      "23": {
+        "element": "H",
+        "charge": 0.141076
+      },
+      "24": {
+        "element": "H",
+        "charge": 0.137517
+      },
+      "25": {
+        "element": "H",
+        "charge": 0.131563
+      },
+      "26": {
+        "element": "H",
+        "charge": 0.136809
+      },
+      "27": {
+        "element": "H",
+        "charge": 0.149382
+      }
+    }
+  },
+  "step2_isopropylamine": {
+    "heat_of_formation_kcal_mol": -10.4565,
+    "homo_ev": -8.769,
+    "lumo_ev": 3.702,
+    "gap_ev": 12.471,
+    "dipole_debye": 1.347,
+    "gradient_per_atom": 0.19081,
     "scf_field_achieved": true,
     "job_ended_normally": true,
     "heat_of_formation_stationary": false,
     "net_atomic_charges": {
       "1": {
         "element": "C",
-        "charge": -0.457059
+        "charge": -0.506221
       },
       "2": {
         "element": "C",
-        "charge": 0.106976
+        "charge": 0.129387
       },
       "3": {
         "element": "C",
-        "charge": -0.44612
+        "charge": -0.448878
       },
       "4": {
         "element": "N",
-        "charge": -0.529765
+        "charge": -0.631006
       },
       "5": {
-        "element": "C",
-        "charge": -0.157811
+        "element": "H",
+        "charge": 0.146594
       },
       "6": {
-        "element": "C",
-        "charge": 0.106295
+        "element": "H",
+        "charge": 0.136271
       },
       "7": {
-        "element": "O",
-        "charge": -0.466775
+        "element": "H",
+        "charge": 0.141329
       },
       "8": {
-        "element": "C",
-        "charge": -0.268334
+        "element": "H",
+        "charge": 0.127987
       },
       "9": {
-        "element": "Cl",
-        "charge": -0.087588
+        "element": "H",
+        "charge": 0.134679
       },
       "10": {
         "element": "H",
-        "charge": 0.131855
+        "charge": 0.134568
       },
       "11": {
         "element": "H",
-        "charge": 0.16466
+        "charge": 0.165131
       },
       "12": {
         "element": "H",
-        "charge": 0.140125
+        "charge": 0.235514
       },
       "13": {
         "element": "H",
-        "charge": 0.087416
-      },
-      "14": {
-        "element": "H",
-        "charge": 0.170301
-      },
-      "15": {
-        "element": "H",
-        "charge": 0.132722
-      },
-      "16": {
-        "element": "H",
-        "charge": 0.132207
-      },
-      "17": {
-        "element": "H",
-        "charge": 0.262733
-      },
-      "18": {
-        "element": "H",
-        "charge": 0.167978
-      },
-      "19": {
-        "element": "H",
-        "charge": 0.093494
-      },
-      "20": {
-        "element": "H",
-        "charge": 0.169927
-      },
-      "21": {
-        "element": "H",
-        "charge": 0.259524
-      },
-      "22": {
-        "element": "H",
-        "charge": 0.156243
-      },
-      "23": {
-        "element": "H",
-        "charge": 0.130995
+        "charge": 0.234645
       }
     }
   },

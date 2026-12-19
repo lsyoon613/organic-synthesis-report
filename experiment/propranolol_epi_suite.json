@@ -1,11 +1,11 @@
 {
-  "tool": "EPA EPI Suite Web Beta",
-  "version": "EPI Suite Beta 1.0",
+  "status": "unavailable",
+  "reason": "EPI Suite executable/export was not available in the local environment; no substitute estimator was used.",
   "inputs": [
-    {"name":"propranolol","smiles":"CC(C)NCC(O)COc1cccc2ccccc12","mw_g_mol":259.351,"logkow":2.60,"mp_c":133.0,"bp_c":386.0,"water_solubility_mg_l":1290.0,"vapor_pressure_mmhg":3.82e-8,"henry_atm_m3_mol":7.98e-13,"logkoa":13.08,"logkoc":2.95,"biowin_readily_biodegradable":false,"fugacity_soil_pct":83.16,"fugacity_water_pct":16.32,"ec50_note":"baseline QSAR; no existing ECOSAR class"},
-    {"name":"isopropylamine","smiles":"CC(C)N","mw_g_mol":59.112,"logkow":0.27,"mp_c":-83.69,"bp_c":47.27,"water_solubility_mg_l":821000.0,"vapor_pressure_mmhg":326.0,"henry_atm_m3_mol":1.34e-5,"logkoa":3.53,"logkoc":1.29,"biowin_readily_biodegradable":false,"fugacity_soil_pct":62.92,"fugacity_water_pct":36.10,"ec50_note":"baseline QSAR; aliphatic amine class"},
-    {"name":"ethylene oxide","smiles":"C1CO1","mw_g_mol":44.054,"logkow":-0.05,"mp_c":-109.0,"bp_c":12.29,"water_solubility_mg_l":144000.0,"vapor_pressure_mmhg":1180.0,"henry_atm_m3_mol":1.20e-4,"logkoa":2.26,"logkoc":0.51,"biowin_readily_biodegradable":false,"fugacity_soil_pct":39.92,"fugacity_water_pct":40.99,"ec50_note":"baseline QSAR; epoxide class"},
-    {"name":"chlorohydrin intermediate","smiles":"CC(C)NCC(O)CCl","mw_g_mol":151.638,"logkow":0.43,"mp_c":11.91,"bp_c":240.0,"water_solubility_mg_l":324000.0,"vapor_pressure_mmhg":6.36e-3,"henry_atm_m3_mol":6.66e-10,"logkoa":8.00,"logkoc":1.03,"biowin_readily_biodegradable":false,"fugacity_soil_pct":69.34,"fugacity_water_pct":30.58,"ec50_note":"baseline QSAR; no existing ECOSAR class"},
-    {"name":"1-naphthol","smiles":"Oc1cccc2ccccc12","mw_g_mol":144.174,"logkow":2.69,"mp_c":67.72,"bp_c":283.0,"water_solubility_mg_l":1550.0,"vapor_pressure_mmhg":6.93e-4,"henry_atm_m3_mol":4.55e-8,"logkoa":8.42,"logkoc":3.31,"biowin_readily_biodegradable":false,"fugacity_soil_pct":75.16,"fugacity_water_pct":23.19,"ec50_note":"baseline QSAR; phenol/neutral-organic classes"}
+    {"name": "epichlorohydrin", "smiles": "ClCC1CO1", "mp_c": null, "bp_c": null, "vapor_pressure_mmhg": null, "water_solubility_mg_l": null},
+    {"name": "1-naphthol", "smiles": "Oc1cccc2ccccc12", "mp_c": null, "bp_c": null, "vapor_pressure_mmhg": null, "water_solubility_mg_l": null},
+    {"name": "isopropylamine", "smiles": "CC(C)N", "mp_c": null, "bp_c": null, "vapor_pressure_mmhg": null, "water_solubility_mg_l": null},
+    {"name": "1-naphthyl glycidyl ether", "smiles": "C1OC1COc1cccc2ccccc12", "mp_c": null, "bp_c": null, "vapor_pressure_mmhg": null, "water_solubility_mg_l": null},
+    {"name": "propranolol", "smiles": "CC(C)NCC(O)COc1cccc2ccccc12", "mp_c": null, "bp_c": null, "vapor_pressure_mmhg": null, "water_solubility_mg_l": null}
   ]
 }

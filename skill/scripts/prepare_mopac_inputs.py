@@ -5,11 +5,11 @@ from rdkit.Chem import AllChem
 ROOT=Path(__file__).parents[2]; OUT=ROOT/'experiment'/'mopac_additional'
 OUT.mkdir(parents=True,exist_ok=True)
 MOLECULES={
- 'step1_isopropylamine':'CC(C)N',
- 'step1_ethylene_oxide':'C1CO1',
- 'step1_chlorohydrin_intermediate':'CC(C)NCC(O)CCl',
- 'step2_chlorohydrin_intermediate':'CC(C)NCC(O)CCl',
- 'step2_1_naphthol':'Oc1cccc2ccccc12',
+ 'step1_epichlorohydrin':'ClCC1CO1',
+ 'step1_1_naphthol':'Oc1cccc2ccccc12',
+ 'step1_glycidyl_ether':'C1OC1COc1cccc2ccccc12',
+ 'step2_isopropylamine':'CC(C)N',
+ 'step2_glycidyl_ether':'C1OC1COc1cccc2ccccc12',
  'step2_propranolol':'CC(C)NCC(O)COc1cccc2ccccc12',
 }
 for name,smiles in MOLECULES.items():

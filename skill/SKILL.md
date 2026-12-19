@@ -7,7 +7,7 @@ metadata:
 
 # Synthesis report from experiment outputs
 
-Use this skill only when the user asks for a report from an existing experiment folder. The skill does not run AiZynthFinder, SynthEx, ASKCOS, Parrot, rxn_yields, DRFP, EPI Suite, or MOPAC, and it does not create experiment results. It reads existing files, reports missing outputs transparently, and writes a DOCX report (and PDF when conversion is available).
+Use this skill for reports from an existing experiment folder. It does not invent missing outputs. For a user-requested route regeneration, it may run the repository's explicit recalculation scripts against the recorded route and must record model/environment limitations transparently.
 
 ## Input
 
@@ -111,6 +111,7 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - The final-analysis summary table must contain exactly one concise row for each review item: `합성 경로`, `합성 조건`, `수율`, `DRFP`, `MOPAC`, and `EPI Suite`. Do not omit evidence; compress it into the row rather than adding a repeated conclusion paragraph.
 - The reaction-standardization section must include one detailed table with step, reactants, product, and the exact standardized reaction SMILES. If an element appears only in a product, state the atom-balance hard gate and hold downstream steps that depend on the invalid intermediate.
 - When a route is regenerated after an atom-balance failure, explain the provenance chain in the route-selection rationale: the original detailed route figure must be shown with the unexplained product-only atom error; the failed search due to missing supplier-stock coverage must be stated; the minimally added supplier-stock molecule and its documented source must be named; and the regenerated route must be shown in a separate new detailed-route figure. Do not present the regenerated route as if it were the original search output.
+- For the regenerated supplier-stock route, use the exact two forward reactions `ClCC1CO1.Oc1cccc2ccccc12>>C1OC1COc1cccc2ccccc12` and `CC(C)N.C1OC1COc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12` as canonical downstream inputs. Recompute dependent rxn_yields, DRFP, MOPAC, and visualization artifacts; never reuse results from the invalid chlorohydrin route.
 - The workflow figure and report must not contain `soft score`, `Pareto`, or `최종 추천` route-ranking language.
 - In the final reproducibility/status table, the execution-status cell must contain only one of `실행 성공` or `미실행`; put all performance, interpretation, and limitations in the method prose.
 - Functional comparison and interpretation must be written as connected prose immediately below the relevant condition tables, never embedded as a replacement for the tables.

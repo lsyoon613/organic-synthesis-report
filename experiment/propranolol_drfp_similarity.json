@@ -1,138 +1,138 @@
 [
   {
-    "target_reaction": "CC(C)N.C1CO1>>CC(C)NCC(O)CCl",
+    "target_reaction": "ClCC1CO1.Oc1cccc2ccccc12>>C1OC1COc1cccc2ccccc12",
     "reference_size": 5000,
     "top10": [
       {
-        "similarity": 0.18181818181818182,
-        "yield": 35.7,
+        "similarity": 0.14285714285714285,
+        "yield": 90.20000000000002,
         "split": "train",
-        "reaction": "CC(=O)Nc1ccc(OCC2CO2)cc1.CS(C)=O.NC1CCc2ccccc2C1.O>>CC(=O)Nc1ccc(OCC(O)CNC2CCc3ccccc3C2)cc1"
+        "reaction": "FC(F)(F)c1ccc(/C=C/c2nc(CCl)co2)cc1.Oc1cccc(CCCn2ccnn2)c1.[H-].[Na+]>>FC(F)(F)c1ccc(/C=C/c2nc(COc3cccc(CCCn4ccnn4)c3)co2)cc1"
       },
       {
-        "similarity": 0.13513513513513514,
-        "yield": 66.7,
+        "similarity": 0.1368421052631579,
+        "yield": 28.4,
         "split": "train",
-        "reaction": "CC(C)O.CCCNCC(O)c1ccc(OCc2ccccc2)cc1.ClCCl.O.O=C(Cl)CCl.[K+].[OH-].[Na+].[OH-]>>CCCN1CC(c2ccc(OCc3ccccc3)cc2)OCC1=O"
+        "reaction": "CC(C)(C)[Si](Oc1ccc(OCC2CO2)cc1)(c1ccccc1)c1ccccc1.CCc1ccc(CCNC(=O)N2CCC(Nc3ccc(CCN)cc3)CC2)cc1.O=CO.CO.ClC(Cl)Cl>>CCc1ccc(CCNC(=O)N2CCC(Nc3ccc(CCNC[C@H](O)COc4ccc(O)cc4)cc3)CC2)cc1"
+      },
+      {
+        "similarity": 0.13636363636363635,
+        "yield": 72.1,
+        "split": "test",
+        "reaction": "CC(C)(C)OC(=O)NCCCBr.CN(C)C=O.O.O=C([O-])[O-].[K+].[K+].O=Cc1ccc(O)c2ccccc12>>CC(C)(C)OC(=O)NCCCOc1ccc(C=O)c2ccccc12"
       },
       {
         "similarity": 0.13432835820895522,
-        "yield": 84.6,
-        "split": "train",
-        "reaction": "C1CCOC1.CC(=O)O.CC(=O)O[BH-](OC(C)=O)OC(C)=O.[Na+].CC(C)=O.CCOC(=O)CN.Cl.CCOC(C)=O.O.[Na+].[OH-]>>CCOC(=O)CNC(C)C"
+        "yield": 75.4,
+        "split": "test",
+        "reaction": "CCN(C(C)C)C(C)C.COC(=O)Oc1cc(O)c2ccccc2c1.C[Si](C)(C)CCOCCl.ClCCl>>COC(=O)Oc1cc(OCOCC[Si](C)(C)C)c2ccccc2c1"
       },
       {
         "similarity": 0.13333333333333333,
-        "yield": 84.2,
+        "yield": 75.8,
         "split": "train",
-        "reaction": "CC(C)N.Cl.CCCC1(C)COC(=O)OC1.CCN(CC)CC>>CCCC(C)(CO)COC(=O)NC(C)C"
+        "reaction": "CC(C)=O.CN(C)CCCl.Cl.COC(=O)C1CCc2ccc(Oc3cccc(O)c3)cc2C1.O=C([O-])[O-].[K+].[K+]>>COC(=O)C1CCc2ccc(Oc3cccc(OCCN(C)C)c3)cc2C1"
       },
       {
-        "similarity": 0.13157894736842105,
-        "yield": 77.9,
+        "similarity": 0.13114754098360656,
+        "yield": 68.8,
         "split": "train",
-        "reaction": "C1CO1.CCCCO.Cl.NCC1(CC(=O)O)CCCCC1>>NCC1(CC(=O)O)CCCCC1"
+        "reaction": "CC(C)(C)ON=c1cc(-c2cc3cccn3cn2)oc2ccc(OCCCCl)cc12.CCC(C)=O.O.O=C([O-])[O-].[K+].[K+].Oc1ccc(F)cc1.[I-].[K+]>>CC(C)(C)ON=c1cc(-c2cc3cccn3cn2)oc2ccc(OCCCOc3ccc(F)cc3)cc12"
       },
       {
-        "similarity": 0.12962962962962962,
-        "yield": 23.9,
+        "similarity": 0.13114754098360656,
+        "yield": 66.0,
         "split": "train",
-        "reaction": "ClCCl.Cn1cc(-c2cn(C)c(=O)c3c(-c4ccccc4)c(-c4ccc(C5(NC(=O)OC(C)(C)C)CCC5)cc4)oc23)cn1>>Cn1cc(-c2cn(C)c(=O)c3c(-c4ccccc4)c(-c4ccc(C5(N)CCC5)cc4)oc23)cn1"
+        "reaction": "CC#N.CCc1cc(CC(C)Cl)on1.Cc1cc(C#N)cc(C)c1O.[I-].[K+].[K+].[OH-]>>CCc1cc(CCCOc2c(C)cc(C#N)cc2C)on1"
       },
       {
-        "similarity": 0.12727272727272726,
-        "yield": 62.2,
+        "similarity": 0.1267605633802817,
+        "yield": 15.5,
         "split": "train",
-        "reaction": "CO.ClCC1CO1.Oc1cccc(Cc2ccccn2)c1.[Na+].[OH-]>>c1ccc(Cc2cccc(OCC3CO3)c2)nc1"
+        "reaction": "CN(C)C=O.ClCC1CN(Cc2ccccc2)CCO1.O=C1Nc2ccccc2C12COc1cc3c(cc12)OCCO3.[H-].[Na+].[I-].[K+]>>O=C1N(CC2CN(Cc3ccccc3)CCO2)c2ccccc2C12COc1cc3c(cc12)OCCO3"
       },
       {
-        "similarity": 0.12244897959183673,
-        "yield": 77.3,
+        "similarity": 0.12121212121212122,
+        "yield": 38.7,
         "split": "train",
-        "reaction": "CC(C)=O.CO.Cl.ClCCl.Nc1ccc(-c2cn(C3CCC4(CC3)OCCO4)c3ncnc(N)c23)cc1F>>Nc1ccc(-c2cn(C3CCC(=O)CC3)c3ncnc(N)c23)cc1F"
+        "reaction": "CC(=O)Nc1nc(CCl)cs1.CN(C)C=O.O=C([O-])[O-].[Cs+].[Cs+].O=[N+]([O-])c1ccc(O)cc1>>CC(=O)Nc1nc(COc2ccc([N+](=O)[O-])cc2)cs1"
       },
       {
-        "similarity": 0.12162162162162163,
-        "yield": 73.8,
+        "similarity": 0.11864406779661017,
+        "yield": 94.5,
         "split": "train",
-        "reaction": "C1CCOC1.C=C(C)CCl.C=C(C=O)C(C)C.Cc1ccccc1.[Mg]>>C=C(C)CC(O)C(=C)C(C)C"
-      },
-      {
-        "similarity": 0.11940298507462686,
-        "yield": 18.4,
-        "split": "train",
-        "reaction": "CC(C)(C)OC(=O)NC1(c2ccc(-c3oc4ncccc4c3-c3ccccc3)cc2)CCC1.ClCCl.O=C(O)C(F)(F)F>>NC1(c2ccc(-c3oc4ncccc4c3-c3ccccc3)cc2)CCC1"
+        "reaction": "CC(C)(C)OC(=O)Nc1cccc(C(=O)O)c1.CC(C)=O.CCN(CC)CC.N#CCCl>>CC(C)(C)OC(=O)Nc1cccc(C(=O)OCC#N)c1"
       }
     ],
-    "top1_similarity": 0.18181818181818182,
-    "top5_mean_similarity": 0.1432387911728053
+    "top1_similarity": 0.14285714285714285,
+    "top5_mean_similarity": 0.13674491520524512
   },
   {
     "target_reaction": "CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
     "reference_size": 5000,
     "top10": [
       {
-        "similarity": 0.23529411764705882,
-        "yield": 85.6,
-        "split": "train",
-        "reaction": "O=c1[nH]ccc2c(O)cccc12.OCC1CO1.[Na+].[OH-]>>O=c1[nH]ccc2c(OCC(O)CO)cccc12"
+        "similarity": 0.14925373134328357,
+        "yield": 72.1,
+        "split": "test",
+        "reaction": "CC(C)(C)OC(=O)NCCCBr.CN(C)C=O.O.O=C([O-])[O-].[K+].[K+].O=Cc1ccc(O)c2ccccc12>>CC(C)(C)OC(=O)NCCCOc1ccc(C=O)c2ccccc12"
       },
       {
-        "similarity": 0.17857142857142858,
-        "yield": 62.2,
+        "similarity": 0.13793103448275862,
+        "yield": 90.20000000000002,
         "split": "train",
-        "reaction": "CO.ClCC1CO1.Oc1cccc(Cc2ccccn2)c1.[Na+].[OH-]>>c1ccc(Cc2cccc(OCC3CO3)c2)nc1"
+        "reaction": "FC(F)(F)c1ccc(/C=C/c2nc(CCl)co2)cc1.Oc1cccc(CCCn2ccnn2)c1.[H-].[Na+]>>FC(F)(F)c1ccc(/C=C/c2nc(COc3cccc(CCCn4ccnn4)c3)co2)cc1"
       },
       {
-        "similarity": 0.16393442622950818,
-        "yield": 81.0,
+        "similarity": 0.13043478260869565,
+        "yield": 21.6,
         "split": "train",
-        "reaction": "COc1ccc2c(O)cccc2c1.ClCCl.O.O=S(=O)(OS(=O)(=O)C(F)(F)F)C(F)(F)F.c1ccncc1>>COc1ccc2c(OS(=O)(=O)C(F)(F)F)cccc2c1"
+        "reaction": "CCN(CC)CCCCl.CN(C)C=O.CN(C)CC1(c2ccc(O)cc2)CCOCC1.O=C([O-])[O-].[K+].[K+]>>CCN(CC)CCCOc1ccc(C2(CN(C)C)CCOCC2)cc1"
       },
       {
-        "similarity": 0.15625,
-        "yield": 99.4,
-        "split": "train",
-        "reaction": "CC(C)=O.CCBr.CN(C)C=O.NC(=O)c1cc2c(O)cccc2o1.O.O=C([O-])[O-].[K+].[K+]>>CCOc1cccc2oc(C(N)=O)cc12"
+        "similarity": 0.13043478260869565,
+        "yield": 75.4,
+        "split": "test",
+        "reaction": "CCN(C(C)C)C(C)C.COC(=O)Oc1cc(O)c2ccccc2c1.C[Si](C)(C)CCOCCl.ClCCl>>COC(=O)Oc1cc(OCOCC[Si](C)(C)C)c2ccccc2c1"
       },
       {
-        "similarity": 0.15625,
-        "yield": 58.6,
+        "similarity": 0.12962962962962962,
+        "yield": 23.2,
         "split": "train",
-        "reaction": "CN(C)C=O.ClCCCBr.O.Oc1cccc2[nH]ccc12.[H-].[Na+]>>ClCCCOc1cccc2[nH]ccc12"
-      },
-      {
-        "similarity": 0.14285714285714285,
-        "yield": 83.2,
-        "split": "train",
-        "reaction": "Fc1ccc(/C=C/c2nc(CCl)co2)c(F)c1.Oc1ccc(CCCCn2ccnn2)cc1.[H-].[Na+]>>Fc1ccc(/C=C/c2nc(COc3ccc(CCCCn4ccnn4)cc3)co2)c(F)c1"
-      },
-      {
-        "similarity": 0.1388888888888889,
-        "yield": 79.4,
-        "split": "train",
-        "reaction": "CCOC(=O)CCc1cc(F)c(O)c(F)c1.ClCc1cccnc1SC1CCCC1>>O=C(O)CCc1cc(F)c(OCc2cccnc2SC2CCCC2)c(F)c1"
-      },
-      {
-        "similarity": 0.13725490196078433,
-        "yield": 99.3,
-        "split": "train",
-        "reaction": "BrB(Br)Br.COc1ccc2oc(C(=O)O)cc2c1.ClCCl.Cl.N>>O=C(O)c1cc2cc(O)ccc2o1"
-      },
-      {
-        "similarity": 0.13432835820895522,
-        "yield": 85.7,
-        "split": "train",
-        "reaction": "CN(C)C=O.C[Si](C)(C)CCCCl.O.O=C([O-])[O-].[K+].[K+].O=Cc1ccc(O)cc1>>C[Si](C)(C)CCCOc1ccc(C=O)cc1"
+        "reaction": "BrB(Br)Br.CCOc1c(NC(=O)NCc2cccc(F)c2)cc2c(N)n[nH]c2c1F.ClCCl>>Nc1n[nH]c2c(F)c(O)c(NC(=O)NCc3cccc(F)c3)cc12"
       },
       {
         "similarity": 0.12903225806451613,
-        "yield": 48.4,
+        "yield": 75.8,
         "split": "train",
-        "reaction": "CC(C)=O.COS(=O)(=O)OC.O=C([O-])[O-].[K+].[K+].Oc1ccc(F)c2ccccc12>>COc1ccc(F)c2ccccc12"
+        "reaction": "CC(C)=O.CN(C)CCCl.Cl.COC(=O)C1CCc2ccc(Oc3cccc(O)c3)cc2C1.O=C([O-])[O-].[K+].[K+]>>COC(=O)C1CCc2ccc(Oc3cccc(OCCN(C)C)c3)cc2C1"
+      },
+      {
+        "similarity": 0.12698412698412698,
+        "yield": 66.0,
+        "split": "train",
+        "reaction": "CC#N.CCc1cc(CC(C)Cl)on1.Cc1cc(C#N)cc(C)c1O.[I-].[K+].[K+].[OH-]>>CCc1cc(CCCOc2c(C)cc(C#N)cc2C)on1"
+      },
+      {
+        "similarity": 0.1232876712328767,
+        "yield": 15.5,
+        "split": "train",
+        "reaction": "CN(C)C=O.ClCC1CN(Cc2ccccc2)CCO1.O=C1Nc2ccccc2C12COc1cc3c(cc12)OCCO3.[H-].[Na+].[I-].[K+]>>O=C1N(CC2CN(Cc3ccccc3)CCO2)c2ccccc2C12COc1cc3c(cc12)OCCO3"
+      },
+      {
+        "similarity": 0.12307692307692308,
+        "yield": 89.9,
+        "split": "train",
+        "reaction": "CCOC(=O)c1cn2c(cc1=O)-c1cc(OC)c(O)cc1CC2C(C)(C)COC.CN(C)C=O.Cl.ClCCCN1CCOCC1.O.O=C([O-])[O-].[K+].[K+]>>CCOC(=O)c1cn2c(cc1=O)-c1cc(OC)c(OCCCN3CCOCC3)cc1CC2C(C)(C)COC"
+      },
+      {
+        "similarity": 0.11764705882352941,
+        "yield": 38.7,
+        "split": "train",
+        "reaction": "CC(=O)Nc1nc(CCl)cs1.CN(C)C=O.O=C([O-])[O-].[Cs+].[Cs+].O=[N+]([O-])c1ccc(O)cc1>>CC(=O)Nc1nc(COc2ccc([N+](=O)[O-])cc2)cs1"
       }
     ],
-    "top1_similarity": 0.23529411764705882,
-    "top5_mean_similarity": 0.1780599944895991
+    "top1_similarity": 0.14925373134328357,
+    "top5_mean_similarity": 0.13553679213461262
   }
 ]

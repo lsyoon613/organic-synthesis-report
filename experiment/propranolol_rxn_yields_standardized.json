@@ -1,12 +1,14 @@
 [
   {
-    "reaction_smiles": "CC(C)N.C1CO1>>CC(C)NCC(O)CCl",
-    "predicted_yield": 0.20383192598819733,
-    "raw_output": 0.20383192598819733
+    "step": 1,
+    "reaction_smiles": "ClCC1CO1.Oc1cccc2ccccc12>>C1OC1COc1cccc2ccccc12",
+    "predicted_yield": 0.49914102639709207,
+    "model": "rxn_yields USPTO milligram random test epochs 2 pretrained"
   },
   {
-    "reaction_smiles": "CC(C)NCC(O)CCl.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
-    "predicted_yield": 0.5863792300224304,
-    "raw_output": 0.5863792300224304
+    "step": 2,
+    "reaction_smiles": "CC(C)N.C1OC1COc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+    "predicted_yield": 0.5665654576901107,
+    "model": "rxn_yields USPTO milligram random test epochs 2 pretrained"
   }
 ]

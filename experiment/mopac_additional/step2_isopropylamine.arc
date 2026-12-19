@@ -3,12 +3,12 @@
                      SUMMARY OF  PM7 CALCULATION
 
                                                        MOPAC v23.2.6 Windows
-                                                       Thu Dec 17 16:34:08 2026
+                                                       Sun Dec 20 07:33:27 2026
 
            Empirical Formula: C3 H9 N  =    13 atoms
 
  PM7 OPT EPS=0.1 GNORM=0.1
- Additional stepwise PM7 geometry optimization step1_isopropylamine
+ Additional stepwise PM7 geometry optimization step2_isopropylamine
 
 
 
@@ -31,13 +31,13 @@
             H    10    H    13     3.74309
             H     8    H     7     2.75024
           SCF CALCULATIONS        =         91
-          WALL-CLOCK TIME         =      0.332 SECONDS
-          COMPUTATION TIME        =      0.328 SECONDS
+          WALL-CLOCK TIME         =      0.336 SECONDS
+          COMPUTATION TIME        =      0.500 SECONDS
 
 
           FINAL GEOMETRY OBTAINED
  PM7 OPT EPS=0.1 GNORM=0.1
- Additional stepwise PM7 geometry optimization step1_isopropylamine
+ Additional stepwise PM7 geometry optimization step2_isopropylamine
 
   C    -1.07449983 +1  -0.55444377 +1   0.60989978 +1
   C     0.04866987 +1   0.41884427 +1   0.18286893 +1
