@@ -1,5 +1,7 @@
 # 발사르탄 경로 통합 분석
 
+> **경로 수정 공지:** `C:\Users\DS\Desktop\out.json.gz`의 solved tree를 재확인한 결과, 기존 3단계 표준화가 잘못되어 본 문서의 이전 단계별 수치 해석은 폐기한다. 현재 유효한 정방향 경로는 `valsartan_standardized_reactions.txt`에 반영된 3단계이며, 아래 최신 수율은 재계산 중간 결과를 기준으로 한다.
+
 ## 계산 범위
 
 본 분석은 `valsartan_standardized_reactions.txt`의 3개 정방향 반응을 기준으로 한다. AiZynthFinder의 retrosynthesis 반응식은 downstream 모델 입력을 위해 `reactants>>product` 방향으로 표준화했다. 아래 결과는 모델 예측 또는 EPI Suite/MOPAC 계산값이며, 실험 수율이나 공정 검증값이 아니다.
@@ -28,7 +30,7 @@ MOPAC 결과에서 펜타노일 클로라이드의 gap은 10.867 eV, N-벤질-L-
 
 ## 경로 수준 결론
 
-단계별 예측 수율의 geometric mean은 약 54.2%이지만, 3단계가 발사르탄 경로와 일치하지 않을 가능성이 있어 이 값은 provisional screening 지표로만 사용한다. 현재 증거로는 1단계가 가장 낮은 예측 수율과 낮은 DRFP 유사도를 동시에 보여 우선 최적화 대상이다. 다만 최종 경로 추천을 확정하려면 3단계 반응식의 원본 route tree 대조와 발사르탄 생성물 원자·결합 보존 검증이 먼저 필요하다.
+수정된 경로의 rxn_yields 예측은 1단계 57.34%, 2단계 63.84%, 3단계 34.53%이며 geometric mean은 약 50.19%이다. 특히 3단계 Suzuki 결합의 예측 수율이 가장 낮아, 촉매·염기·기질 용해도 및 보론산/브로마이드 결합 조건을 우선 최적화해야 한다. 이 값은 모델 기반 screening 지표이며 실험 수율이 아니다. 이제 3단계는 route-consistency hold가 아니라 원본 solved tree와 일치하는 정식 경로 단계로 취급한다.
 
 ## MOPAC 해석상의 제한
 
