@@ -1,5 +1,76 @@
 {
-  "status": "pending_user_run",
-  "inputs": [],
-  "note": "사용자가 EPI Suite에서 단계별 반응물 SMILES를 계산한 뒤 결과를 inputs에 추가한다. EPI Suite가 산출한 값만 기록한다."
+  "status": "complete",
+  "source_zip": "C:\\Users\\DS\\Desktop\\EpiSuite_Results_20261220_205527 (1).zip",
+  "inputs": [
+    {
+      "Name": "Benzenemethanamine, N-(1,1-dimethylethyl)-",
+      "SMILES": "CC(C)(C)NCC1=CC=CC=C1",
+      "Molecular Weight": 163.26480102539062,
+      "Molecular Formula": "C11H17N1",
+      "Predicted Log Kow": 2.8974,
+      "Experimental Log Kow": NaN,
+      "Predicted Melting Point": 20.5347900390625,
+      "Experimental Melting Point": NaN,
+      "Predicted Boiling Point": 227.19900512695312,
+      "Experimental Boiling Point": NaN,
+      "Predicted Vapor Pressure (mmHg at 25 ��C)": null,
+      "Predicted Water Solubility (mg/L)": null
+    },
+    {
+      "Name": NaN,
+      "SMILES": "BrCc1ccc(N)cc1",
+      "Molecular Weight": 186.05239868164065,
+      "Molecular Formula": "C7H8Br1N1",
+      "Predicted Log Kow": 1.9668,
+      "Experimental Log Kow": NaN,
+      "Predicted Melting Point": 58.796905517578125,
+      "Experimental Melting Point": NaN,
+      "Predicted Boiling Point": 263.3424377441406,
+      "Experimental Boiling Point": NaN,
+      "Predicted Vapor Pressure (mmHg at 25 ��C)": null,
+      "Predicted Water Solubility (mg/L)": null
+    },
+    {
+      "Name": NaN,
+      "SMILES": "OB(O)c1ccccc1-c1nn[nH]n1",
+      "Molecular Weight": 189.9703063964844,
+      "Molecular Formula": "C7H7N4O2B1",
+      "Predicted Log Kow": -0.11779982,
+      "Experimental Log Kow": NaN,
+      "Predicted Melting Point": 195.2158966064453,
+      "Experimental Melting Point": NaN,
+      "Predicted Boiling Point": 462.7877502441406,
+      "Experimental Boiling Point": NaN,
+      "Predicted Vapor Pressure (mmHg at 25 ��C)": null,
+      "Predicted Water Solubility (mg/L)": null
+    },
+    {
+      "Name": NaN,
+      "SMILES": "CCCCC(=O)Cl",
+      "Molecular Weight": 120.57990264892578,
+      "Molecular Formula": "C5H9Cl1O1",
+      "Predicted Log Kow": 1.0012,
+      "Experimental Log Kow": NaN,
+      "Predicted Melting Point": -35.636566162109375,
+      "Experimental Melting Point": NaN,
+      "Predicted Boiling Point": 153.431640625,
+      "Experimental Boiling Point": NaN,
+      "Predicted Vapor Pressure (mmHg at 25 ��C)": null,
+      "Predicted Water Solubility (mg/L)": null
+    },
+    {
+      "Name": NaN,
+      "SMILES": "CC(C)C(NCc1ccccc1)C(=O)O",
+      "Molecular Weight": 207.2747039794922,
+      "Molecular Formula": "C12H17N1O2",
+      "Predicted Log Kow": 0.09200001,
+      "Experimental Log Kow": NaN,
+      "Predicted Melting Point": 242.76596069335935,
+      "Experimental Melting Point": NaN,
+      "Predicted Boiling Point": 411.3132629394531,
+      "Experimental Boiling Point": NaN,
+      "Predicted Vapor Pressure (mmHg at 25 ��C)": null,
+      "Predicted Water Solubility (mg/L)": null
+    }
+  ]
 }
