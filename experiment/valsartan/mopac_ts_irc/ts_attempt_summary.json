@@ -1,0 +1,33 @@
+{
+  "status": "attempted",
+  "irc_status": "not run because no verified TS was obtained",
+  "results": [
+    {
+      "file": "step1_keto_acid_amine_ts.out",
+      "job_ended_normally": true,
+      "scf_achieved": false,
+      "heat_of_formation_kcal_mol": null,
+      "gradient_norm": null,
+      "valid_ts": false,
+      "note": "TS keyword attempt only; valid saddle point requires convergence and a verified single negative mode."
+    },
+    {
+      "file": "step2_acyl_chloride_valine_ts.out",
+      "job_ended_normally": true,
+      "scf_achieved": false,
+      "heat_of_formation_kcal_mol": null,
+      "gradient_norm": null,
+      "valid_ts": false,
+      "note": "TS keyword attempt only; valid saddle point requires convergence and a verified single negative mode."
+    },
+    {
+      "file": "step3_boronate_bromointermediate_ts.out",
+      "job_ended_normally": true,
+      "scf_achieved": true,
+      "heat_of_formation_kcal_mol": 2314474.63039,
+      "gradient_norm": 34076.47058,
+      "valid_ts": false,
+      "note": "TS keyword attempt only; valid saddle point requires convergence and a verified single negative mode."
+    }
+  ]
+}
