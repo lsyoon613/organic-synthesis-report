@@ -13,9 +13,9 @@ blue='#1F4E79'
 if Path('C:/Windows/Fonts/malgun.ttf').exists():
  font_manager.fontManager.addfont('C:/Windows/Fonts/malgun.ttf'); plt.rcParams['font.family']='Malgun Gothic'
 rxns=[
- ('1단계','BrCc1ccc(N)cc1','4-브로모벤질아민','OB(O)c1ccccc1-c1nn[nH]n1','(1H-테트라졸-5-일)페닐보론산','NCc1ccc(-c2ccccc2-c2nn[nH]n2)cc1','바이페닐-테트라졸 벤질아민'),
- ('2단계','CCCCC(=O)Cl','펜타노일 클로라이드','CC(C)C(NCc1ccccc1)C(=O)O','N-벤질-L-발린','CCCCC(=O)N(Cc1ccccc1)C(C(=O)O)C(C)C','N-펜타노일 발린 유도체'),
- ('3단계','CC(C)(C)NCC1=CC=CC=C1','N-tert-부틸벤질아민','', '', 'CC(C)=O + NCC1=CC=CC=C1','분해 생성물'),
+ ('1단계','CC(C)C(=O)C(=O)O','α-ketoisovaleric acid','NCc1ccc(Br)cc1','4-브로모벤질아민','CC(C)C(NCc1ccc(Br)cc1)C(=O)O','브로모벤질 발린 유도체'),
+ ('2단계','CCCCC(=O)Cl','펜타노일 클로라이드','CC(C)C(NCc1ccc(Br)cc1)C(=O)O','브로모벤질 발린 유도체','CCCCC(=O)N(Cc1ccc(Br)cc1)C(C(=O)O)C(C)C','N-펜타노일 브로모 중간체'),
+ ('3단계','OB(O)c1ccccc1-c1nn[nH]n1','테트라졸-페닐보론산','CCCCC(=O)N(Cc1ccc(Br)cc1)C(C(=O)O)C(C)C','N-펜타노일 브로모 중간체','CCCCC(=O)N(Cc1ccc(-c2ccccc2-c2nn[nH]n2)cc1)C(C(=O)O)C(C)C','발사르탄'),
 ]
 def molimg(s):
  m=Chem.MolFromSmiles(s); return npx.asarray(Draw.MolToImage(m,size=(500,300),kekulize=True))
