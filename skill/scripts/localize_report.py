@@ -13,11 +13,15 @@ def run(path):
   for a,b in sorted(M.items(),key=lambda x:-len(x[0])): s=s.replace(a,b)
   return s
  for p in d.paragraphs:
-  for r in p.runs: r.text=fix(r.text)
+  for r in p.runs:
+   if r._r.xpath('.//w:drawing'): continue
+   r.text=fix(r.text)
  for t in d.tables:
   for row in t.rows:
    for c in row.cells:
     for p in c.paragraphs:
-     for r in p.runs: r.text=fix(r.text)
+     for r in p.runs:
+      if r._r.xpath('.//w:drawing'): continue
+      r.text=fix(r.text)
  d.save(path)
 if __name__=='__main__': run(Path(__import__('sys').argv[1]))
