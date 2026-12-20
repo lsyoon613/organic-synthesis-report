@@ -1,0 +1,20 @@
+[
+  {
+    "step": 1,
+    "reaction_smiles": "BrCc1ccc(N)cc1.OB(O)c1ccccc1-c1nn[nH]n1>>NCc1ccc(-c2ccccc2-c2nn[nH]n2)cc1",
+    "predicted_yield": 0.4037478786144344,
+    "model": "rxn_yields USPTO milligram random test epochs 2 pretrained"
+  },
+  {
+    "step": 2,
+    "reaction_smiles": "CCCCC(=O)Cl.CC(C)C(NCc1ccccc1)C(=O)O>>CCCCC(=O)N(Cc1ccccc1)C(C(=O)O)C(C)C",
+    "predicted_yield": 0.5708444491786194,
+    "model": "rxn_yields USPTO milligram random test epochs 2 pretrained"
+  },
+  {
+    "step": 3,
+    "reaction_smiles": "CC(C)(C)NCC1=CC=CC=C1>>CC(C)=O.NCC1=CC=CC=C1",
+    "predicted_yield": 0.6900287711173769,
+    "model": "rxn_yields USPTO milligram random test epochs 2 pretrained"
+  }
+]
