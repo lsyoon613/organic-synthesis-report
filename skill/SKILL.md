@@ -11,7 +11,7 @@ This skill is the source of truth for the report. Update this skill before chang
 
 ## Inputs and output
 
-- Korean is the mandatory language for the skill instructions, generated prose, headings, table headers, captions, conclusions, and references. English is allowed only for chemical names, SMILES, software names, and unavoidable technical terms.
+- Korean is the mandatory language for generated prose, headings, table headers, captions, conclusions, and references. Keep model/software names and compound names in their standard English forms, including AiZynthFinder, ASKCOS, Parrot, rxn_yields, DRFP, EPI Suite, MOPAC, Discovery Studio, valsartan, and propranolol. Keep SMILES unchanged.
 - Never generate an English report and translate it afterward as the primary workflow. Compose the report in Korean from the beginning.
 - Read `experiment/valsartan/` and its subfolders. Prefer the corrected solved route in `valsartan_standardized_reactions.txt`.
 - Use only stored outputs. Never invent yields, conditions, EPI Suite properties, MOPAC values, orbital locations, or Discovery Studio results.
