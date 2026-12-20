@@ -1,7 +1,7 @@
 [
   {
     "file": "step1_reactant_1.out",
-    "status": false,
+    "status": true,
     "heat_of_formation_kcal_mol": 25.82704,
     "gradient_norm": 2.95355,
     "homo_ev": -8.282,
@@ -11,7 +11,7 @@
   },
   {
     "file": "step1_reactant_2.out",
-    "status": false,
+    "status": true,
     "heat_of_formation_kcal_mol": -32.76468,
     "gradient_norm": 2.91407,
     "homo_ev": -9.503,
@@ -21,7 +21,7 @@
   },
   {
     "file": "step2_reactant_1.out",
-    "status": false,
+    "status": true,
     "heat_of_formation_kcal_mol": -68.25002,
     "gradient_norm": 0.97355,
     "homo_ev": -10.693,
@@ -31,7 +31,7 @@
   },
   {
     "file": "step2_reactant_2.out",
-    "status": false,
+    "status": true,
     "heat_of_formation_kcal_mol": -67.56033,
     "gradient_norm": 1.64335,
     "homo_ev": -9.305,
@@ -41,7 +41,7 @@
   },
   {
     "file": "step3_reactant_1.out",
-    "status": false,
+    "status": true,
     "heat_of_formation_kcal_mol": 9.4499,
     "gradient_norm": 2.96191,
     "homo_ev": -8.566,
