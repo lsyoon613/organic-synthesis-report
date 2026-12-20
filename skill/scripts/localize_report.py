@@ -21,16 +21,28 @@ K={
 }
 def run(path):
  d=Document(path)
+ def clean(s):
+  if 'Genheden' in s:return '\ucc38고문헌: \ubc1c사르탄의 약물학적 특성과 테트라젤 및 비파린 유도체 개발 연구, 반응 경로 예측 및 전자구조 계산 방법론을 참고하였다.'
+  if 'EpiSuite_Results' in s:return '\ub2e8계별 반응물 물성 결과'
+  if '_reactant_' in s or s.endswith('.out'):return '\ub2e8계별 반응물'
+  if 'Valsartan was selected' in s:return '\ubc1c\uc0ac\ub974\ud0c4\uc740 \uc548\uc815\uc801\uc778 \uc57d\ubb3c \uac1c\ubc1c \ubaa9\uc801\ubb3c\uc9c8\uc774\uba70, \uc544\ubbf8\ub178\uc0b0 \uc720\ub3c4\uccb4, \uc544\ubbf8\ub4dc, \ube44\ud30c\ub9b0 \ubc0f \ud14c\ud2b8\ub77c\uc824 \uad6c\uc870\ub97c \ud568\uaed8 \ud3ec\ud568\ud55c\ub2e4. \ub530\ub77c\uc11c \uc544\ubbf8\ub178\ud654, \uc544\uc2e4\ud654, \uc2a4\uc988\ud0a4 \uacb0\ud569\uc744 \ud558\ub098\uc758 \uacbd\ub85c\uc5d0\uc11c \ube44\uad50\ud560 \uc218 \uc788\uace0, \ubb3c\uc131\uacfc \uc804\uc790\uad6c\uc870\ub97c \ud568\uaed8 \ud3c9\uac00\ud558\uae30 \uc88b\uc740 \ubaa8\ub378\uc774\ub2e4.'
+  if 'EPI Suite exports' in s:return 'EPI Suite \uacc4\uc0b0\uc740 \ub2e8\uacc4\ubcc4 \ubc18\uc751\ubb3c\uc758 \ud718\ubc1c\uc131, \uc6a9\ud574\ub3c4, \ubd84\ubc30\uacc4\uc218, \ub179\ub294\uc810\uacfc \ub04a\ub294\uc810\uc744 \ucde8\uae09 \uad00\ub9ac\uc5d0 \ud65c\uc6a9\ud558\uc600\ub2e4. \ubc18\uc751\uae30 \ubc00\ud3d0, \uc81c\uc5b4\ub41c \ucca8\uac00, \ud658\uae30\uc640 \uc6a9\ud574\uc131 \ud655\uc778\uc774 \ud544\uc694\ud558\ub2e4.'
+  if 'DRFP similarity is' in s:return 'DRFP \uc720\uc0ac\ub3c4\ub294 \ubc18\uc751 \ud53c\uc5b4\ub9c1\ud2b8 \ucc38\uace0 \uacf5\uac04\uc5d0\uc11c\uc758 \uc801\uc6a9\uc131\uc744 \ubcf4\uc870\uc801\uc73c\ub85c \ud3c9\uac00\ud55c\ub2e4. \uc720\uc0ac\ub3c4\uac00 \ub0ae\ub2e4\uace0 \ubc18\uc751\uc774 \ubd88\uac00\ub2a5\ud558\ub2e4\ub294 \uc758\ubbf8\ub294 \uc544\ub2c8\ub2e4.'
+  if 'PM7 results' in s:return 'PM7 \uacc4\uc0b0\uc740 \uc218\uc728 \uc608\uce21\uc774 \uc544\ub2cc \uc804\uc790\uad6c\uc870 \ud574\uc11d\uc758 \ubcf4\uc870 \uadfc\uac70\uc774\ub2e4. \ubcf5\ud569\uccb4\uc640 COSMO \uacc4\uc0b0에서 1\ub2e8\uacc4 7.460, 2\ub2e8\uacc4 9.225, 3\ub2e8\uacc4 8.500 eV\uc758 HOMO-LUMO \uac04\uaca9을 \uc5bb\uc5c8\ub2e4. \ud655인된 \uc804\uc774상태가 없어 IRC와 활성화에너지는 제시하지 않았다.'
+  if 'The corrected three-step' in s:return '\uc218정된 3단계 경로를 최우선 검토 경로로 판단한다. 예측 결과는 조건 스크리닝을 위한 보조 근거이며, 실제 합성 가능성은 실험으로 확인해야 한다. 본 연구의 의의는 경로 예측, 반응 조건, 물성, 전자구조와 입체구조를 하나로 통합한 데 있다.'
+  if 'All calculations' in s:return '\ubcf4고서에 필요한 계산과 해석은 보고서 내에 함께 제시하였다. 분석은 수정된 3단계 발사르탄 경로와 제시된 통합 업무흐름을 기반으로 수행하였다.'
+  return s
  def fix(s):
   for a,b in sorted(K.items(),key=lambda x:-len(x[0])):s=s.replace(a,b)
   return s
  for p in d.paragraphs:
   for r in p.runs:
-   if not r._r.xpath('.//w:drawing'):r.text=fix(r.text)
+   if not r._r.xpath('.//w:drawing'):r.text=clean(fix(r.text))
  for t in d.tables:
   for row in t.rows:
    for c in row.cells:
     for p in c.paragraphs:
-     for r in p.runs:r.text=fix(r.text)
+     for r in p.runs:
+      if not r._r.xpath('.//w:drawing'):r.text=clean(fix(r.text))
  d.save(path)
 if __name__=='__main__':run(sys.argv[1])
