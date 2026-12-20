@@ -22,7 +22,6 @@ K={
 def run(path):
  d=Document(path)
  def clean(s):
-  if 'Genheden' in s:return '\ucc38고문헌: \ubc1c사르탄의 약물학적 특성과 테트라젤 및 비파린 유도체 개발 연구, 반응 경로 예측 및 전자구조 계산 방법론을 참고하였다.'
   if 'EpiSuite_Results' in s:return '\ub2e8계별 반응물 물성 결과'
   if '_reactant_' in s or s.endswith('.out'):return '\ub2e8계별 반응물'
   if 'Valsartan was selected' in s:return '\ubc1c\uc0ac\ub974\ud0c4은 수업에서 선행 분석한 프로프라놀롤과 마찬가지로 고혈압 치료제이며, 이전 분석과의 연계성이 크다는 점에서 선정하였다. 발사르탄은 아미노산 유도체, 아미드, 비파린 및 테트라젤 구조를 포함하는 저분자 약물이지만 구조가 과도하게 복잡하지 않아 합성 단계가 너무 길어지지 않는다. 또한 이전에 프로프라놀롤의 합성 경로를 생성해 본 경험이 있어, 기존 수업에서 사용한 분석 흐름을 발사르탄에 적용하고 결과를 비교하기에 적합하다.'
