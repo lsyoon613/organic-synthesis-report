@@ -3,14 +3,15 @@ from rdkit import Chem
 from rdkit.Chem import AllChem
 import subprocess
 
-root = Path(__file__).parents[2]; out = root / "experiment" / "valsartan" / "mopac"
+root = Path(__file__).parents[2]; out = root / "experiment" / "valsartan" / "mopac_solved_route"
 out.mkdir(parents=True, exist_ok=True)
 molecules = {
-    "step1_reactant_1": "BrCc1ccc(N)cc1",
-    "step1_reactant_2": "OB(O)c1ccccc1-c1nn[nH]n1",
-    "step2_reactant_1": "CCCCC(=O)Cl",
-    "step2_reactant_2": "CC(C)C(NCc1ccccc1)C(=O)O",
-    "step3_reactant_1": "CC(C)(C)NCC1=CC=CC=C1",
+    "step1_reactant_1_keto_acid": "CC(C)C(=O)C(=O)O",
+    "step1_reactant_2_bromobenzylamine": "NCc1ccc(Br)cc1",
+    "step2_reactant_1_pentanoyl_chloride": "CCCCC(=O)Cl",
+    "step2_reactant_2_bromobenzyl_valine": "CC(C)C(NCc1ccc(Br)cc1)C(=O)O",
+    "step3_reactant_1_boronate_tetrazole": "OB(O)c1ccccc1-c1nn[nH]n1",
+    "step3_reactant_2_pentanoyl_bromointermediate": "CCCCC(=O)N(Cc1ccc(Br)cc1)C(C(=O)O)C(C)C",
 }
 mopac = Path(r"C:\Users\DS\mopac-23.2.6\mopac-23.2.6-win\bin\mopac.exe")
 for name, smiles in molecules.items():
