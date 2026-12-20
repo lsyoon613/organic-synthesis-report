@@ -1,6 +1,7 @@
 from pathlib import Path
 from io import BytesIO
 from PIL import Image
+import numpy as np
 from rdkit import Chem
 from rdkit.Chem import Draw
 import matplotlib.pyplot as plt
@@ -17,7 +18,7 @@ rxns=[
  ('3단계','CC(C)(C)NCC1=CC=CC=C1','N-tert-부틸벤질아민','', '', 'CC(C)=O + NCC1=CC=CC=C1','분해 생성물'),
 ]
 def molimg(s):
- m=Chem.MolFromSmiles(s); return Draw.MolToImage(m,size=(500,300),kekulize=True)
+ m=Chem.MolFromSmiles(s); return np.asarray(Draw.MolToImage(m,size=(500,300),kekulize=True))
 fig,axs=plt.subplots(3,1,figsize=(16,12),dpi=180); fig.patch.set_facecolor('white')
 for ax,(step,s1,n1,s2,n2,prod,np) in zip(axs,rxns):
  ax.set_xlim(0,16); ax.set_ylim(0,5); ax.axis('off'); ax.add_patch(Rectangle((.15,.20),15.7,4.55,fc='white',ec='#D7E5F2',lw=1.4))
