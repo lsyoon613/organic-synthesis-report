@@ -31,6 +31,7 @@ def run(path):
   if 'PM7 results' in s:return 'PM7 \uacc4\uc0b0\uc740 \uc218\uc728 \uc608\uce21\uc774 \uc544\ub2cc \uc804\uc790\uad6c\uc870 \ud574\uc11d\uc758 \ubcf4\uc870 \uadfc\uac70\uc774\ub2e4. \ubcf5\ud569\uccb4\uc640 COSMO \uacc4\uc0b0에서 1\ub2e8\uacc4 7.460, 2\ub2e8\uacc4 9.225, 3\ub2e8\uacc4 8.500 eV\uc758 HOMO-LUMO \uac04\uaca9을 \uc5bb\uc5c8\ub2e4. \ud655인된 \uc804\uc774상태가 없어 IRC와 활성화에너지는 제시하지 않았다.'
   if 'The corrected three-step' in s:return '\uc218정된 3단계 경로를 최우선 검토 경로로 판단한다. 예측 결과는 조건 스크리닝을 위한 보조 근거이며, 실제 합성 가능성은 실험으로 확인해야 한다. 본 연구의 의의는 경로 예측, 반응 조건, 물성, 전자구조와 입체구조를 하나로 통합한 데 있다.'
   if 'All calculations' in s:return '\ubcf4고서에 필요한 계산과 해석은 보고서 내에 함께 제시하였다. 분석은 수정된 3단계 발사르탄 경로와 제시된 통합 업무흐름을 기반으로 수행하였다.'
+  for a,b in {'AiZynthFinder':'아이진스파인더','ASKCOS':'아스코스','Parrot':'패럿','EPI Suite':'에피스위트','MOPAC':'모팩','Discovery Studio':'디스커버리 스튜디오','Workflow':'분석 흐름','workflow':'분석 흐름','carbonyl':'카보닐','boronate':'보로네이트','aryl bromide':'아릴 브로마이드','Suzuki':'스즈키','COSMO':'코스모','PM7':'피엠세븐','IRC':'아이알씨','HOMO-LUMO':'최고점유분자궤도-최저비점유분자궤도','Forward reaction SMILES':'정방향 반응식','temperature':'온도','solvent':'용매','catalyst':'촉매','base':'염기','score':'점수','Export':'구분','Source':'출처','Rows':'항목 수','Reference size':'참고 반응 수','Top-1':'최고 유사도','Top-5 mean':'상위 5개 평균 유사도','eV':'전자볼트','Step':'단계','Species':'분자','Converged':'수렴 여부'}.items():s=s.replace(a,b)
   return s
  def fix(s):
   for a,b in sorted(K.items(),key=lambda x:-len(x[0])):s=s.replace(a,b)
