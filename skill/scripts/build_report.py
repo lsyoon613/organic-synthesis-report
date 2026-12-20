@@ -27,8 +27,8 @@ def main():
  pc=f/'valsartan_parrot_conditions.csv'
  if pc.exists():
   rows=[]
-  for r in list(csv.DictReader(pc.open(encoding='utf-8-sig')))[:6]:rows.append([r.get(k,'') for k in ['step','temperature','solvent','catalyst','base','score']])
-  table(d,['step','temperature','solvent','catalyst','base','score'],rows)
+  for r in list(csv.DictReader(pc.open(encoding='utf-8-sig')))[:9]:rows.append([r.get('top-k',''),r.get('catalyst1',''),r.get('solvent1',''),r.get('solvent2',''),r.get('reagent1',''),r.get('reagent2',''),r.get('scores','')])
+  if rows:table(d,['순위','촉매','용매 1','용매 2','시약 1','시약 2','점수'],rows)
  d.add_heading('4. EPI Suite handling assessment',1);d.add_paragraph('EPI Suite exports were retained for all six solved-route reactants. Volatility, solubility, logKow, melting/boiling point and related properties are handling context, not route-selection scores; use closed ventilation, controlled addition and dissolution checks where indicated.')
  table(d,['Export','Source','Rows'],[[x.name,'EPI Suite CSV',len(x.read_text(encoding='utf-8-sig',errors='ignore').splitlines())-1] for x in sorted((f/'epi_suite_solved').glob('*.csv'))])
  d.add_heading('5. rxn_yields and DRFP',1);vals=[x.get('predicted_yield',0) for x in ys];table(d,['Step','Predicted yield'],[(i+1,f'{v*100:.2f}%') for i,v in enumerate(vals)]);d.add_paragraph(f'Geometric-mean predicted route yield: {math.prod(vals)**(1/len(vals))*100:.2f}%. This is not an experimental yield.')
