@@ -1,0 +1,8 @@
+﻿{
+    "rxn_yields":  "FAILED: Python package rxnfp is not installed",
+    "ASKCOS":  "FAILED: executable/runtime not available",
+    "Parrot":  "NOT RUN: no configured inference command",
+    "Discovery_Studio":  "NOT RUN: desktop GUI requires user interaction",
+    "MOPAC":  "FAILED: executable not available",
+    "EPI_Suite":  "NOT RUN: web service requires user interaction"
+}
