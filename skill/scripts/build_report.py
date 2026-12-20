@@ -10,17 +10,17 @@ def table(d,h,rows):
  for col,w in zip(t.columns,widths):
   for c in col.cells:c.width=w
  for c,x in zip(t.rows[0].cells,h):
-  c.text=str(x);p=c._tc.get_or_add_tcPr();s=OxmlElement('w:shd');s.set(qn('w:fill'),'1F4E79');p.append(s);mar=OxmlElement('w:tcMar')
+  c.text=str(x);p=c._tc.get_or_add_tcPr();s=OxmlElement('w:shd');s.set(qn('w:fill'),'1F4E79');p.append(s);nw=OxmlElement('w:noWrap');p.append(nw);mar=OxmlElement('w:tcMar')
   for side in ['top','start','bottom','end']:
    z=OxmlElement('w:'+side);z.set(qn('w:w'),'40');z.set(qn('w:type'),'dxa');mar.append(z)
   p.append(mar)
   for r in c.paragraphs[0].runs:r.font.color.rgb=RGBColor(255,255,255);r.bold=True;r.font.size=Pt(7)
  for row in rows:
   for c,x in zip(t.add_row().cells,row):
-   c.text=str(x);c.width=widths[row.index(x)] if row.index(x)<len(widths) else widths[-1]
+   c.text=str(x);c.width=widths[row.index(x)] if row.index(x)<len(widths) else widths[-1];cp=c._tc.get_or_add_tcPr();cp.append(OxmlElement('w:noWrap'))
    for p in c.paragraphs:
     p.paragraph_format.space_after=Pt(0);p.paragraph_format.line_spacing=0.9
-    for r in p.runs:r.font.size=Pt(7)
+    for r in p.runs:r.font.size=Pt(6.5)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('experiment');ap.add_argument('-o','--output',required=True);a=ap.parse_args();f=Path(a.experiment);o=Path(a.output);o.parent.mkdir(parents=True,exist_ok=True)
  rs=[x for x in (f/'valsartan_standardized_reactions.txt').read_text(encoding='utf8').splitlines() if x];ys=json.loads((f/'valsartan_rxn_yields_standardized.json').read_text());dr=json.loads((f/'valsartan_drfp_similarity.json').read_text());m=json.loads((f/'mopac_solved_route/valsartan_mopac_summary.json').read_text());ask=json.loads((f/'valsartan_askcos_standardized.json').read_text())
