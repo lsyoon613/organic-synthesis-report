@@ -1,2 +1,0 @@
-ClCC1CO1.Oc1cccc2ccccc12>>C1OC1COc1cccc2ccccc12
-CC(C)N.C1OC1COc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12
