@@ -36,6 +36,7 @@ def main():
   for r in list(csv.DictReader(pc.open(encoding='utf-8-sig')))[:9]:rows.append([r.get('top-k',''),r.get('catalyst1',''),r.get('solvent1',''),r.get('solvent2',''),r.get('reagent1',''),r.get('reagent2',''),r.get('scores','')])
   if rows:table(d,['순위','촉매','용매 1','용매 2','시약 1','시약 2','점수'],rows)
  d.add_paragraph('ASKCOS와 Parrot은 모두 단계별 후보 조건을 제시했지만, 동일한 조건을 직접 산출하지는 않았다. 공통점은 1단계의 염기성 수용액 또는 알코올계 조건, 2단계의 염기 존재 아실화 조건, 3단계의 팔라듐 촉매 Suzuki 결합 조건이다. 차이점은 ASKCOS가 온도와 시약의 조합을 수치 점수와 함께 제시한 반면 Parrot은 용매·시약 조합의 순위를 중심으로 제시했다는 점이다. 따라서 원시 점수의 크기는 합치지 않고, 공통 반응 역할과 반복적으로 등장한 조건을 실험 후보로 비교하였다.')
+ for idx in [2,1]:d._body._body.remove(d.tables[idx]._element)
  for si,x in enumerate(ask):
   d.add_paragraph(f'{si+1}단계: ASKCOS 결과',style=None)
   ar=[[r+1,round(c.get('temperature',0)-273.15,1),'; '.join(c.get('reagents',{}).keys()),c.get('reagents_score','')] for r,c in enumerate(x.get('conditions',[])[:5])]
