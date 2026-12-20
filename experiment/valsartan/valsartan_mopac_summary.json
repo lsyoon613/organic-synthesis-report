@@ -1,0 +1,6 @@
+{
+  "status": "pending_user_run",
+  "method": "PM7",
+  "molecules": [],
+  "note": "각 반응물의 .out/.arc/.mop 파일을 추가한 뒤 SCF 종료, heat of formation, HOMO/LUMO, gap, dipole, gradient를 기록한다."
+}

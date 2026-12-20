@@ -1,0 +1,5 @@
+{
+  "status": "pending_user_run",
+  "inputs": [],
+  "note": "사용자가 EPI Suite에서 단계별 반응물 SMILES를 계산한 뒤 결과를 inputs에 추가한다. EPI Suite가 산출한 값만 기록한다."
+}

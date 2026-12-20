@@ -11,7 +11,9 @@ Use this skill for reports from an existing experiment folder. It does not inven
 
 ## Input
 
-Use the experiment folder supplied by the user. If no path is supplied, use the repository's bundled `experiment/` folder. Read the files listed in [references/experiment-schema.md](references/experiment-schema.md). Never invent missing model outputs or experimental yields.
+Use the experiment folder supplied by the user. If no path is supplied, use the repository's bundled `experiment/` folder. When multiple targets exist, prefer a target-specific folder such as `experiment/valsartan/`. Read the files listed in [references/experiment-schema.md](references/experiment-schema.md). Never invent missing model outputs or experimental yields. Discover artifacts by target stem; do not assume propranolol filenames.
+
+For valsartan, `experiment/valsartan/` is the canonical input folder. Preserve the AiZynthFinder ZIP and route JSON as provenance artifacts, and verify that the forward standardized reactions correspond to the selected solved tree before downstream analysis.
 
 ## Required report behavior
 
@@ -32,6 +34,10 @@ Use the experiment folder supplied by the user. If no path is supplied, use the 
 - Apply hard gates before the final evidence summary. A fatal SMILES parsing failure, no-op reaction, atom/element-balance failure, or MOPAC SCF failure is removed or placed on hold; ordinary uncertainty is reported as a warning. Explicitly verify that every element in each product is present in the reactants or recorded reaction inputs; never accept an unexplained atom appearing only in the product.
 - Use route-level geometric mean for sequential predicted yields. Present the proposed weighted score as a project-defined ranking rule, never as an official score from any upstream model.
 - If SynthEx was not run, include one sentence explaining the actual reason, such as missing Gemini API credentials or unavailable runtime assets.
+- If ASKCOS cannot run, retain a machine-readable pending artifact and report the reason; do not guess a condition.
+- Accept EPI Suite values only from an explicitly identified export or user-transcribed result that includes the input SMILES and units.
+- Discovery Studio images are user-supplied. Insert existing images from `visualization/`; this skill does not generate or repair image text.
+- Do not make image generation a prerequisite. Missing images and pending MOPAC/EPI inputs must be labeled as pending in the report.
 
 ## Required sections
 
@@ -50,7 +56,7 @@ Read [references/experiment-schema.md](references/experiment-schema.md) before d
 - Use a compact two-row or U-shaped workflow figure when a single row is too wide. Give each node a bold, slightly larger Korean main label and a smaller Korean summary phrase below it.
 - Optimize table column widths to minimize unused margins and excessive line wrapping. Bold the first category/index column and other important values or conclusions in tables and prose.
 - Keep titles and section headings bold and readable, with moderate size differences. Prefer a single-line title when the page width permits.
-- Publish exactly one final report at `report/propranolol_synthesis_report.docx`; remove superseded or `Revised`-suffixed report files before publishing.
+- Publish exactly one final report for the requested target, e.g. `report/valsartan_synthesis_report.docx`; do not remove unrelated user reports.
 
 ## Expanded analysis and figure requirements
 
