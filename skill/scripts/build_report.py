@@ -38,4 +38,6 @@ def main():
  ref=Path('C:/Users/DS/organic-synthesis-report/experiment/references.txt')
  if ref.exists():d.add_paragraph(ref.read_text(encoding='utf8',errors='ignore'))
  d.save(o)
+ from localize_report import run
+ run(o)
 if __name__=='__main__':main()
